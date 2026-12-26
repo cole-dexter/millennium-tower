@@ -1,6 +1,12 @@
 import { defineConfig } from 'cf/config'
 
-// Assets only. No worker script, route, service binding, account or token.
+// Assets only. No worker script, service binding, account or token.
 export default defineConfig({
-  worker: { name: 'millennium-tower-tracker', compatibilityDate: '2026-12-01' },
+  worker: {
+    name: 'millennium-tower-tracker',
+    compatibilityDate: '2026-12-01',
+    domains: ['millennium.co-dex.io'],
+    workersDev: false,
+    previewUrls: false,
+  },
 })
