@@ -6,7 +6,7 @@ The December 26, 2026 checks exercised the released charts, app and production a
 
 | Check | Observed result |
 | --- | --- |
-| Clean installation | A separate export of commit `25bee0f` installed 227 locked packages with `npm ci --ignore-scripts --no-audit --no-fund`. The app ran without PDF files or a preexisting build. |
+| Clean installation | A separate export of commit `2050b63` installed 227 locked packages with `npm ci --ignore-scripts --no-audit --no-fund`. The app ran without PDF files or a preexisting build. |
 | `npm run data:check` | 21,395 components, 7,749 raw baseline checks, 22 visual spot checks. Both normalized files matched byte for byte. |
 | `npm run data:test` | 21 Python tests passed. Covers calibration, validation, access denial, bounds, retry timing, idempotency, gaps, duplicate entries, same-URL changes, stale retrieval dates and revision review. |
 | `npm test` | 25 Vitest tests passed across two files. Covers endpoints, missing axes, dates, baselines, conversions, chart scales, malformed input, deep links, geometry and projected positions. |
