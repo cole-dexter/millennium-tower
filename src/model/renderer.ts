@@ -46,7 +46,10 @@ export function createRenderer(canvas: HTMLCanvasElement) {
         underground = makeFoundation()
         scene.add(underground)
       }
-      if (underground) underground.visible = cut && frame.view !== 'plan'
+      if (underground) {
+        underground.visible = cut && frame.view !== 'plan'
+        underground.getObjectByName('retrofit')!.visible = !pose.referenceOnly
+      }
       tower.visible = !cut && !pose.referenceOnly
       envelope.visible = !cut
       city.visible = !cut && frame.view === 'orbit'

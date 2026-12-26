@@ -203,8 +203,12 @@ export function referenceEnvelope() {
 export function makeFoundation() {
   const group = new T.Group(),
     concrete = new Batch(group),
-    steel = new Batch(group),
+    retrofit = new T.Group(),
+    steel = new Batch(retrofit),
+    accents = new Strokes(retrofit),
     wires = new Strokes(group)
+  retrofit.name = 'retrofit'
+  group.add(retrofit)
   const { width: w, length: l, thickness: t } = MAT
   concrete.box(0, -t / 2, 0, w, t, l, '#7b95a3', '#abbfc6', true)
   // Representative rows only, not a 1:1 inventory or a boring log.
@@ -213,15 +217,15 @@ export function makeFoundation() {
       concrete.cylinder(x, z, -10, 80, 1.25, '#88a8b9', 6)
     }
   // Expose the repeated edge work and the two distinct Fremont runs.
-  concrete.box(-41, -5, -80, 38, 10, 8, '#557783', '#87a4ae', true)
-  concrete.box(-56, -5, -20, 8, 10, 59, '#557783', '#87a4ae', true)
-  concrete.box(-56, -5, 42, 8, 10, 25, '#557783', '#87a4ae', true)
+  steel.box(-41, -5, -80, 38, 10, 8, '#557783', '#87a4ae', true)
+  steel.box(-56, -5, -20, 8, 10, 59, '#557783', '#87a4ae', true)
+  steel.box(-56, -5, 42, 8, 10, 25, '#557783', '#87a4ae', true)
   for (const pile of PILES) {
     const { x, z } = pile
     steel.cylinder(x, z, 3, 302, 1.34, '#feb86c')
     steel.cylinder(x, z, 4, 6, 1.99, '#ffd699')
     steel.cylinder(x, z, -12, 3, 1.7, '#ffce83')
-    wires.line([x, -270, z], [x, -299, z], '#ffe1af')
+    accents.line([x, -270, z], [x, -299, z], '#ffe1af')
   }
   const strata = new Batch(group)
   // Diagrammatic depth bands, not a calibrated geological cross-section.
@@ -281,6 +285,7 @@ export function makeFoundation() {
   )
   concrete.finish()
   steel.finish()
+  accents.finish(0.45)
   strata.finish()
   wires.finish(0.38)
   return group

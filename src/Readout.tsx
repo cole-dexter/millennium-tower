@@ -246,7 +246,13 @@ export default function Readout({
           <span>Project directions. Only the roof marker moves. The tower is a fixed reference.</span>
         ) : (
           <span>
-            Positive down. Pile spacing and depths are schematic.{' '}
+            {settings.view === 'plan'
+              ? 'Positive down. Colors compare markers on this date.'
+              : settings.cutaway
+                ? settings.referenceOnly
+                  ? 'Original pile layout, shown schematically.'
+                  : 'Positive down. Completed retrofit shown at all dates.'
+                : 'Positive down. Only the settlement pin moves.'}{' '}
             <button onClick={history}>See retrofit</button>
           </span>
         )}

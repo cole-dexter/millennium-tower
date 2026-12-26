@@ -52,6 +52,7 @@ export interface Pose {
   scale: number
   foundation: boolean
   illustrated: boolean
+  located: boolean
   cutaway: boolean
   marker: string | null
   markers: { id: string; value: number; x: number; z: number; illustrated: boolean }[]
@@ -71,10 +72,13 @@ export function poseFor(
   marker: string | null,
   markers: Pose['markers'],
 ): Pose {
-  const [x, z] = marker ? coordinates(locations[marker]) : [0, 0]
+  // Early vertices share the later SM-27 path, but their original instrument
+  // location was not established. Preserve the reading without spatializing it.
+  const located = reading.flag !== 'early-history'
+  const [x, z] = located && marker ? coordinates(locations[marker]) : [0, 0]
   const base: Vec3 = foundation ? [x, 0, z] : [0, HEIGHT, 0]
   let observed: Vec3 | null = null
-  if (!referenceOnly && reading.a !== null) {
+  if (located && !referenceOnly && reading.a !== null) {
     if (foundation) observed = [x, (-reading.a * scale) / 12, z]
     else if (reading.b !== null) observed = [(reading.a * scale) / 12, HEIGHT, (-reading.b * scale) / 12]
   }
@@ -87,6 +91,7 @@ export function poseFor(
     marker,
     markers,
     referenceOnly,
+    located,
     illustrated: reading.kind === 'illustrated',
   }
 }

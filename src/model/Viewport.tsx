@@ -128,7 +128,7 @@ export default function Viewport({ data, s, value, settings, patch, select }: Pr
       const sample = read(item, value.day, settings.illustrate)
       const a = sample.a
       const [x, z] = coordinates(data.locations[item.marker])
-      return a === null
+      return a === null || sample.flag === 'early-history'
         ? []
         : [{ id: item.marker, x, z, value: a, illustrated: sample.kind === 'illustrated' }]
     })
@@ -222,6 +222,7 @@ export default function Viewport({ data, s, value, settings, patch, select }: Pr
   }, [])
   const selectMarker = (id: string) => select('settlement.' + id + '.' + s.reference)
   const diagram = foundation && view === 'plan'
+  const pileComparison = foundation && cutaway && !diagram
   const colors = markerPoints.map((point) => point.value)
   return (
     <div
@@ -344,12 +345,20 @@ export default function Viewport({ data, s, value, settings, patch, select }: Pr
           <button
             className="reference-button"
             aria-pressed={referenceOnly}
-            aria-label="Show reference only"
+            aria-label={pileComparison ? 'Original piles only' : 'Show reference only'}
             onClick={() => patch({ referenceOnly: !referenceOnly })}
-            title="Compare with the reference alone"
+            title={
+              pileComparison
+                ? 'Compare the original piles with the completed retrofit'
+                : 'Compare with the reference alone'
+            }
           >
             {referenceOnly ? <EyeOff size={14} /> : <Eye size={14} />}
-            {referenceOnly ? 'Reference only' : 'Show reference only'}
+            {pileComparison
+              ? 'Original piles only'
+              : referenceOnly
+                ? 'Reference only'
+                : 'Show reference only'}
           </button>
           {foundation && !diagram && (
             <button

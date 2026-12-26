@@ -100,18 +100,24 @@ function MatPlan({
   )
 }
 
-function Fallback({ f, xy }: { f: Frame; xy: Project }) {
+function Fallback({ f, xy, original }: { f: Frame; xy: Project; original: boolean }) {
   const { yaw } = cameraFor(f)
   if (f.foundation && f.cutaway) {
     return (
       <g strokeLinecap="round">
-        <line
-          x1={xy([-120, -275, 0])[0]}
-          y1={xy([0, -275, 0])[1]}
-          x2={xy([120, -275, 0])[0]}
-          y2={xy([0, -275, 0])[1]}
+        <polygon
+          points={path(
+            [
+              [-85, -275, -105],
+              [85, -275, -105],
+              [85, -275, 105],
+              [-85, -275, 105],
+            ],
+            xy,
+          )}
+          fill="#243d51"
           stroke="#3c5b70"
-          strokeWidth="12"
+          strokeWidth="8"
         />
         {Array.from({ length: 11 }, (_, i) => (
           <polyline
@@ -127,20 +133,21 @@ function Fallback({ f, xy }: { f: Frame; xy: Project }) {
             strokeWidth="3"
           />
         ))}
-        {PILES.map((p) => (
-          <polyline
-            key={p.id}
-            points={path(
-              [
-                [p.x, 0, p.z],
-                [p.x, -300, p.z],
-              ],
-              xy,
-            )}
-            stroke="#efae6e"
-            strokeWidth="2.5"
-          />
-        ))}
+        {!original &&
+          PILES.map((p) => (
+            <polyline
+              key={p.id}
+              points={path(
+                [
+                  [p.x, 0, p.z],
+                  [p.x, -300, p.z],
+                ],
+                xy,
+              )}
+              stroke="#efae6e"
+              strokeWidth="2.5"
+            />
+          ))}
         <polygon
           points={path(
             [
@@ -330,7 +337,9 @@ export function Diagram({
           <path d="M0 0L8 4L0 8L2 4Z" fill={lineColor} />
         </marker>
       </defs>
-      {fallback && !matPlan && (!pose.referenceOnly || showDepth) && <Fallback f={frame} xy={xy} />}
+      {fallback && !matPlan && (!pose.referenceOnly || showDepth) && (
+        <Fallback f={frame} xy={xy} original={pose.referenceOnly} />
+      )}
       {matPlan ? (
         <MatPlan project={xy} pose={pose} select={select} unit={unit} decimals={decimals} />
       ) : (
@@ -345,14 +354,16 @@ export function Diagram({
                 frame={frame}
                 dim
               />
-              <Leader
-                at={xy([-57, -183, -46])}
-                title="18 new piles"
-                delta={13}
-                level={0.59}
-                frame={frame}
-                dim
-              />
+              {!pose.referenceOnly && (
+                <Leader
+                  at={xy([-57, -183, -46])}
+                  title="18 new piles"
+                  delta={13}
+                  level={0.59}
+                  frame={frame}
+                  dim
+                />
+              )}
               <Leader
                 at={xy([-50, -279, -65])}
                 title="Bedrock"
@@ -403,15 +414,17 @@ export function Diagram({
               )}
             </>
           )}
-          <circle
-            cx={x}
-            cy={y}
-            r="4.5"
-            stroke="#e5f3fc"
-            strokeWidth="1.5"
-            fill="#142c3a"
-            data-testid="datum"
-          />
+          {pose.located && (
+            <circle
+              cx={x}
+              cy={y}
+              r="4.5"
+              stroke="#e5f3fc"
+              strokeWidth="1.5"
+              fill="#142c3a"
+              data-testid="datum"
+            />
+          )}
           {pose.observed && (
             <>
               <line x1={x} x2={u} y1={y} y2={v} stroke="#0b3941" strokeWidth={distance > 1 ? 4 : 0} />
@@ -448,7 +461,7 @@ export function Diagram({
               <circle cx={u} cy={v} r="4" fill={lineColor} stroke="#0a3d3d" data-testid="reading" />
             </>
           )}
-          {(pose.referenceOnly || pose.observed) && (
+          {pose.located && (pose.referenceOnly || pose.observed) && (
             <Leader
               at={[u, v]}
               title={caption}

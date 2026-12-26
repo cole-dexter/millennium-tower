@@ -260,16 +260,18 @@ function Method({ data, show }: PanelProps) {
       </p>
       <p>
         The earliest plotted path extends into 2006, before the B1 marker campaign. Only that section of
-        SM-27 is available then. LE-24 stops in 2020 and SM-32 in 2021. We use the dots on Figure 04 only
-        for schematic positions. Page 1 dates the contours to April 20 while the page 9 caption and page
-        3 say July 20, 2026.
+        SM-27 is available then. Its earlier instrument location is unknown, so the early readings appear
+        only in the chart and table. LE-24 stops in 2020 and SM-32 in 2021. We use the dots on Figure 04
+        only for schematic positions. Page 1 dates the contours to April 20 while the page 9 caption and
+        page 3 say July 20, 2026.
       </p>
       <h3>How to read the model</h3>
       <p>
         The upright outline is a conceptual reference. A roof marker moves by the same-day project
         components times the displayed scale. Settlement has its own vertical scale. At 1× a movement of
         inches may be smaller than a screen pixel. The pin itself stays visible. An elevation projects
-        onto just one horizontal axis.
+        onto just one horizontal axis. The cutaway compares schematic original piles with the completed
+        upgrade. These layouts are fixed across survey dates. No installation sequence is inferred.
       </p>
       <p>
         The glass model uses an approximate 100 × 150 ft plan, a 605 ft structural reference and 58
@@ -286,10 +288,11 @@ function Method({ data, show }: PanelProps) {
         plotted day. Metric values convert the rounded inch readings at 2.54 cm per inch.
       </p>
       <p>
-        Playback visits plotted observations. Faint dotted breaks mark gaps longer than {MAX_GAP} days, a
-        display convention. Interpolation is an optional straight-line illustration between compatible
-        points up to that distance apart. It never crosses a flagged endpoint, supplies a missing
-        component or extends past the record.
+        Playback visits plotted observations. At the end of a series, changing methods opens the last
+        reading of the new series. Check its date. Faint dotted breaks mark gaps longer than {MAX_GAP}{' '}
+        days, a display convention. Interpolation is an optional straight-line illustration between
+        compatible points up to that distance apart. It never crosses a flagged endpoint, supplies a
+        missing component or extends past the record.
       </p>
       <h3>What was reported</h3>
       <p>

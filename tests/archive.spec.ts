@@ -25,6 +25,10 @@ test('filter, paginate, sort, inspect flags and jump from a real row', async ({ 
   await expect(modal).toHaveCount(0)
   await expect(page.getByTestId('metric-z')).toContainText('0.0in')
   await expect(page.locator('.caution')).toContainText('predates')
+  await expect(page.getByTestId('offset-vector')).toHaveCount(0)
+  await button(page, 'Plan').click()
+  await expect(page.getByText('No plotted markers')).toBeVisible()
+  await expect(page.locator('.map-spot')).toHaveCount(0)
 })
 
 test('source lookup shows checksums only where retrieved and exports exact local files', async ({
