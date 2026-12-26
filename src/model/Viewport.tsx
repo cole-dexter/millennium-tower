@@ -23,6 +23,7 @@ import type { Frame, Pose } from './math'
 import type { createRenderer } from './renderer'
 
 interface Props {
+  study?: Sample
   data: Archive
   s: Series
   value: Sample
@@ -99,7 +100,7 @@ function useRenderer(canvas: RefObject<HTMLCanvasElement | null>, frame: Frame, 
   return status
 }
 
-export default function Viewport({ data, s, value, settings, patch, select }: Props) {
+export default function Viewport({ data, s, value, settings, patch, select, study }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const region = useRef<HTMLDivElement>(null)
   const drag = useRef(new Map<number, { x: number; y: number }>())
@@ -156,9 +157,11 @@ export default function Viewport({ data, s, value, settings, patch, select }: Pr
   useEffect(() => {
     if (!expanded) return
     const root = region.current!
-    const siblings = ['.site-header', '.readout', '.timeline', '.site-footer', '.skip'].map((query) =>
-      document.querySelector<HTMLElement>(query)!,
-    )
+    const siblings = [
+      ...document.querySelectorAll<HTMLElement>(
+        '.site-header,.readout,.timeline,.site-footer,.skip,.report-banner,.study-bar',
+      ),
+    ]
     for (const item of siblings) item.inert = true
     const back = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -274,6 +277,11 @@ export default function Viewport({ data, s, value, settings, patch, select }: Pr
         <div className="scene-haze" />
         {size.width > 0 && (
           <Diagram
+            study={
+              study && !referenceOnly
+                ? poseFor(study, scale, foundation, false, cutaway, data.locations, null, []).observed
+                : null
+            }
             pose={pose}
             frame={frame}
             unit={unit}

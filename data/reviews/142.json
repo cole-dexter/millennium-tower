@@ -1,0 +1,160 @@
+{
+  "report": 142,
+  "sha256": "b46ff4f0d518f95a6dea86122e782a3774a4a7d29c50b81cbfdc0b4d9aba34c8",
+  "rawSha256": "7d2299c451644d319cfd300d8a9321da250c4a956c2cd2b8d25f92f3b7b03ed6",
+  "snapshotSha256": "a75b2b636461b21dd3f003020467b344f136280e7e158bccbb8c9ee31cef54bf",
+  "state": "reviewed",
+  "counts": {
+    "02": 10520,
+    "03": 5391,
+    "05": 3056,
+    "06": 2288
+  },
+  "reviewDate": "2026-12-26",
+  "notes": "Report 142, pp. 7, 8, 10 and 11 reviewed on Poppler renders. Page 1 and both dated captions confirm April 20. Positive east and north, settlement positive down. The black Figure 03 trend line beyond the last dot is excluded. These checks certify the independent comparison snapshot only.",
+  "figures": {
+    "02": {
+      "page": 7,
+      "year": 2006,
+      "endYear": 2028,
+      "x0": 87.9539,
+      "width": 648,
+      "y0": 52.0631,
+      "ptPerIn": 18,
+      "error": 0.05,
+      "decimals": 1,
+      "title": "HISTORICAL SETTLEMENT MARKER DATA",
+      "through": "2026-04-20"
+    },
+    "03": {
+      "page": 8,
+      "year": 2021,
+      "endYear": 2028,
+      "x0": 87.9539,
+      "width": 648,
+      "y0": 52.0631,
+      "ptPerIn": 132,
+      "error": 0.01,
+      "decimals": 2,
+      "title": "SETTLEMENT MARKER DATA SINCE 05/10/2021 THROUGH 04/20/2026",
+      "through": "2026-04-20"
+    },
+    "05": {
+      "page": 10,
+      "year": 2006,
+      "endYear": 2028,
+      "x0": 87.9539,
+      "width": 648,
+      "y0": 193.095,
+      "ptPerIn": -9.0675,
+      "north": {
+        "x0": 87.938,
+        "y0": 162.2231,
+        "ptPerIn": -8.64
+      },
+      "error": 0.1,
+      "decimals": 1,
+      "title": "HISTORICAL LATERAL ROOF DEFLECTION DATA",
+      "through": "2026-04-20"
+    },
+    "06": {
+      "page": 11,
+      "year": 2021,
+      "endYear": 2028,
+      "x0": 87.9539,
+      "width": 648,
+      "y0": 201.12,
+      "ptPerIn": -26.4,
+      "error": 0.05,
+      "decimals": 1,
+      "title": "LATERAL ROOF DEFLECTION DATA SINCE 05/10/2021 THROUGH 04/20/2026",
+      "through": "2026-04-20"
+    }
+  },
+  "sampleChecks": [
+    [
+      "02",
+      "planar",
+      "2009-05-11",
+      7.6,
+      0.2
+    ],
+    [
+      "02",
+      "planar",
+      "2026-04-20",
+      17.4,
+      0.15
+    ],
+    [
+      "03",
+      "planar",
+      "2021-05-10",
+      0,
+      0.01
+    ],
+    [
+      "03",
+      "planar",
+      "2026-04-20",
+      1.41,
+      0.03
+    ],
+    [
+      "05",
+      "prism.east",
+      "2026-04-20",
+      -26.0,
+      0.2
+    ],
+    [
+      "05",
+      "prism.north",
+      "2026-04-20",
+      11.1,
+      0.2
+    ],
+    [
+      "05",
+      "planar.east",
+      "2026-04-20",
+      -24.5,
+      0.2
+    ],
+    [
+      "05",
+      "planar.north",
+      "2026-04-20",
+      10.9,
+      0.2
+    ],
+    [
+      "06",
+      "prism.east",
+      "2026-04-20",
+      -8.0,
+      0.15
+    ],
+    [
+      "06",
+      "prism.north",
+      "2026-04-20",
+      4.0,
+      0.15
+    ],
+    [
+      "06",
+      "planar.east",
+      "2026-04-20",
+      -7.3,
+      0.15
+    ],
+    [
+      "06",
+      "planar.north",
+      "2026-04-20",
+      3.4,
+      0.15
+    ]
+  ]
+}

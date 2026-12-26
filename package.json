@@ -19,11 +19,13 @@
     "data:test": "python3 -m unittest discover -s scripts -p 'test_*.py'",
     "check": "npm run data:check && npm run data:test && npm run lint && npm test && npm run build",
     "build:cloudflare": "tsc --noEmit && vite build --mode cloudflare",
-    "inspect:build": "node scripts/inspect-build.mjs"
+    "inspect:build": "node scripts/inspect-build.mjs",
+    "study:review": "node scripts/review-study.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.0",
     "@fontsource/ibm-plex-mono": "6.0.0",
+    "fflate": "0.8.4",
     "lucide-react": "1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

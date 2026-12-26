@@ -276,6 +276,7 @@ function Leader({
 }
 
 export function Diagram({
+  study,
   frame,
   pose,
   unit,
@@ -283,6 +284,7 @@ export function Diagram({
   fallback,
   select,
 }: {
+  study: Vec3 | null
   frame: Frame
   pose: Pose
   unit: Unit
@@ -293,6 +295,7 @@ export function Diagram({
   const { xy } = cameraFor(frame)
   const [x, y] = xy(pose.base)
   const [u, v] = pose.observed ? xy(pose.observed) : [x, y]
+  const [sx, sy] = study ? xy(study) : [x, y]
   const distance = Math.hypot(u - x, v - y)
   const lineColor = pose.illustrated ? '#f3c888' : '#71f3d3'
   const matPlan = frame.view === 'plan' && pose.foundation
@@ -469,6 +472,30 @@ export function Diagram({
               delta={showDepth ? -32 : frame.width < 700 ? 20 : 33}
               frame={frame}
             />
+          )}
+          {study && (
+            <g stroke="#d6baff" fill="none">
+              <line
+                data-testid="study-vector"
+                x1={x}
+                x2={sx}
+                y1={y}
+                y2={sy}
+                strokeDasharray="4 3"
+                strokeWidth="2"
+              />
+              <path
+                d={`M${sx} ${sy - 8}l8 8 -8 8 -8 -8Z`}
+                strokeWidth="2"
+                fill="#916ee1"
+                fillOpacity=".24"
+              />
+              {!pose.observed && (
+                <text x={sx + 12} y={sy + 4} stroke="none" fill="#eadfff" fontSize="12">
+                  Stewart · {pose.scale}×
+                </text>
+              )}
+            </g>
           )}
         </>
       )}

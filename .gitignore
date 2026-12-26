@@ -3,6 +3,9 @@ dist/
 .cache/
 .review/
 *.pdf
+*10244*.xlsx
+*10244*.zip
+~$*.xlsx
 __pycache__/
 *.pyc
 .venv/

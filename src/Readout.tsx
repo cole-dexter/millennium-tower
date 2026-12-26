@@ -11,7 +11,9 @@ import {
   MapPin,
   CalendarClock,
   CircleDashed,
+  ChartSpline,
 } from 'lucide-react'
+import { prismEquivalent } from './angle'
 import {
   angleLabel,
   displayDate,
@@ -98,6 +100,8 @@ interface Props {
   latest: () => void
   method: () => void
   history: () => void
+  angle: () => void
+  study: (satellite?: boolean) => void
 }
 
 export default function Readout({
@@ -110,12 +114,16 @@ export default function Readout({
   latest,
   method,
   history,
+  angle,
+  study,
 }: Props) {
   const roof = s.layer === 'roof',
     retro = s.reference === 'retrofit'
   const source = data.source
   const { unit } = settings
-  const onMethod = (id: string) => select([s.layer, id, s.reference].join('.'))
+  const equivalent = prismEquivalent(s, value)
+  const onMethod = (id: string) =>
+    id === 'study' ? study(true) : select([s.layer, id, s.reference].join('.'))
   const switchLayer = (isRoof: boolean) => {
     if (isRoof === roof) return
     select(isRoof ? 'roof.prism.' + s.reference : 'settlement.planar.' + s.reference)
@@ -185,6 +193,13 @@ export default function Readout({
             Report {source.number} · Fig. {s.figure} <ArrowUpRight size={14} />
           </a>
         </div>
+        {equivalent && (
+          <button className="angle-control" onClick={angle} aria-haspopup="dialog">
+            <strong>≈ {equivalent.degrees.toFixed(3)}° equivalent</strong>
+            <span>Actual lean unverified</span>
+            <Info size={13} />
+          </button>
+        )}
       </div>
       <div className="fields">
         <Field title={roof ? 'Method' : 'Measure'} value={s.marker ?? s.method} onChange={onMethod}>
@@ -192,9 +207,7 @@ export default function Readout({
             <>
               <option value="prism">Prism survey</option>
               <option value="planar">Planar estimate</option>
-              <option value="insar" disabled>
-                InSAR · unavailable
-              </option>
+              <option value="study">Satellite InSAR · Stewart study</option>
             </>
           ) : (
             <>
@@ -225,7 +238,7 @@ export default function Readout({
       <div className="annotation">
         {value.kind === 'unavailable' ? (
           <span className="caution">
-            No reading on this date.{' '}
+            {settings.study ? 'No Slate reading on this date.' : 'No reading on this date.'}{' '}
             <button onClick={() => patch({ day: nearest(s.points, value.day) })}>
               Go to closest survey
             </button>
@@ -257,10 +270,15 @@ export default function Readout({
           </span>
         )}
       </div>
-      <button className="latest-link" onClick={latest}>
-        <CalendarClock size={16} />
-        Latest readings <ArrowUpRight size={14} />
-      </button>
+      <div className="readout-links">
+        <button className="latest-link" onClick={latest}>
+          <CalendarClock size={16} />
+          Latest readings <ArrowUpRight size={14} />
+        </button>
+        <button className="study-link" onClick={() => study()} aria-haspopup="dialog">
+          <ChartSpline size={16} /> Compare study
+        </button>
+      </div>
     </aside>
   )
 }

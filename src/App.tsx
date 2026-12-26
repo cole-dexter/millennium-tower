@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
-import { Box, BookOpen, Database, FileText, Link2, Menu, Activity, ArrowUpRight } from 'lucide-react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { Box, BookOpen, Database, FileText, Link2, Menu, Activity, ArrowUpRight, X } from 'lucide-react'
 import type { Archive, Settings, Sources } from './domain'
 import {
   displayDate,
@@ -11,12 +11,18 @@ import {
   read,
   methodLabel,
   valueText,
+  studyTargets,
 } from './domain'
+import type { StudyKey } from './domain'
+import { checkpoints, studyReading, studyText } from './studyData'
+import type { StudyLayer } from './studyData'
 import Readout from './Readout'
 import Viewport from './model/Viewport'
 import Timeline from './Timeline'
 import Panels, { parseSources } from './Panels'
 import type { Panel } from './Panels'
+import { ChangeBanner } from './Comparisons'
+import { reportChanges } from './reports'
 
 export default function App({ data }: { data: Archive }) {
   const [settings, update] = useState(() => loadSettings(data, window.location.search))
@@ -24,12 +30,22 @@ export default function App({ data }: { data: Archive }) {
   const [sources, setSources] = useState<Sources | null>(null)
   const [sourceUnavailable, markUnavailable] = useState(false)
   const [playing, toggle] = useState(false)
+  const studyControl = useRef<HTMLButtonElement>(null)
+  const [workbook, setWorkbook] = useState<StudyLayer[] | null>(null)
+  const [studyChoice, chooseStudy] = useState<StudyKey>(() => settings.study ?? 'satellite')
+  const overlay = (workbook ?? checkpoints).find((l) => l.id === settings.study)
+  const marker = studyReading(overlay, settings.day)
+  const summary = useMemo(() => reportChanges(data, sources), [data, sources])
   const active = data.series.find((row) => row.id === settings.id)!
   const latestSurvey = Math.max(...data.series.map(last))
   const value = read(active, settings.day, settings.illustrate)
   const patch = useCallback((updates: Partial<Settings>, playback = false) => {
     if (!playback) toggle(false)
-    update((previous) => ({ ...previous, ...updates }))
+    update((previous) => {
+      const next = { ...previous, ...updates }
+      if (next.study && studyTargets[next.study] !== next.id) delete next.study
+      return next
+    })
   }, [])
   function show(name: Panel) {
     toggle(false)
@@ -40,8 +56,20 @@ export default function App({ data }: { data: Archive }) {
     if (target) patch(moveSeries(active, target, settings))
   }
   function jump(id: string, day: number) {
-    patch({ id, day, illustrate: false, referenceOnly: false })
+    patch({ id, day, study: undefined, illustrate: false, referenceOnly: false })
     open(null)
+  }
+  function compareStudy(id: StudyKey, day: number) {
+    const target = studyTargets[id]
+    const s = data.series.find((row) => row.id === target)!
+    if (day < s.points[0].day || day > last(s)) return
+    chooseStudy(id)
+    patch({ id: target, day, study: id, illustrate: false, referenceOnly: false, view: 'orbit' })
+    open(null)
+    requestAnimationFrame(() => {
+      studyControl.current?.focus({ preventScroll: true })
+      studyControl.current?.scrollIntoView({ block: 'nearest' })
+    })
   }
   useEffect(() => {
     if (playing) return
@@ -165,8 +193,23 @@ export default function App({ data }: { data: Archive }) {
                           settings.unit
                   },
                 ),
+                ...(overlay
+                  ? [
+                      'Stewart ' +
+                        overlay.label +
+                        (marker
+                          ? ' ' + studyText(marker, active.layer === 'roof', settings.unit)
+                          : ' unavailable'),
+                    ]
+                  : []),
               ].join(', ')}
         </p>
+        <ChangeBanner
+          summary={summary}
+          unit={settings.unit}
+          open={() => show('changes')}
+          waiting={!sources && !sourceUnavailable}
+        />
         <section className="hero" aria-label="Tower explorer">
           <Readout
             data={data}
@@ -178,8 +221,14 @@ export default function App({ data }: { data: Archive }) {
             latest={() => show('latest')}
             method={() => show('method')}
             history={() => show('history')}
+            angle={() => show('angle')}
+            study={(satellite) => {
+              if (satellite) chooseStudy('satellite')
+              show('study')
+            }}
           />
           <Viewport
+            study={marker}
             s={active}
             settings={settings}
             data={data}
@@ -187,8 +236,33 @@ export default function App({ data }: { data: Archive }) {
             patch={patch}
             select={select}
           />
+          {overlay && (
+            <div className="study-bar">
+              <button
+                ref={studyControl}
+                onClick={() => {
+                  if (settings.study) chooseStudy(settings.study)
+                  show('study')
+                }}
+              >
+                <span>◇ Stewart · {overlay.label}</span>
+                <strong>
+                  {marker
+                    ? studyText(marker, active.layer === 'roof', settings.unit)
+                    : 'No study value on this date'}
+                </strong>
+                <span>
+                  {workbook ? 'Local workbook' : 'Checkpoints only'} <ArrowUpRight size={14} />
+                </span>
+              </button>
+              <button aria-label="Remove study layer" onClick={() => patch({ study: undefined })}>
+                <X size={16} />
+              </button>
+            </div>
+          )}
         </section>
         <Timeline
+          overlay={overlay}
           s={active}
           settings={settings}
           value={value}
@@ -221,6 +295,11 @@ export default function App({ data }: { data: Archive }) {
       </footer>
       {panel && (
         <Panels
+          workbook={workbook}
+          setWorkbook={setWorkbook}
+          studyChoice={studyChoice}
+          compareStudy={compareStudy}
+          summary={summary}
           name={panel}
           data={data}
           s={active}

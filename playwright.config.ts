@@ -38,7 +38,7 @@ export default defineConfig({
     },
     {
       name: 'iPhone WebKit',
-      testMatch: /responsive\.spec\.ts/,
+      testMatch: /(responsive|reader)\.spec\.ts/,
       use: {
         browserName: 'webkit',
         viewport: { width: 390, height: 844 },

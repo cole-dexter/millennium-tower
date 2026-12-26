@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "citation": "Stewart, Wagner, Murphy, Butkovich, Largent, Nouri, Curran, Maffioli and Egan (2023), J. Geotech. Geoenviron. Eng. 149(6), 05023002.",
+  "paper": "https://doi.org/10.1061/JGGEFK.GTENG-10244",
+  "articleLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "supplement": "https://ascelibrary.org/doi/suppl/10.1061/JGGEFK.GTENG-10244/suppl_file/supplemental_materials_jggefk.gteng-10244_stewart.zip",
+  "zipSha256": "9af25ac3bade049d8b47f1ef9406ad27892b58f49f67386164b99c2d67ec9eb5",
+  "workbook": "GTENG-10244 Data.xlsx",
+  "workbookSha256": "71126a759356b2f3fecf796996b45e3d65572400d67261e58b7cc2023bde1a1b",
+  "unit": "mm",
+  "axes": "project east, project north, down",
+  "surveyHeightM": 185.0,
+  "streetHeightM": 180.4,
+  "evidence": "Factual checkpoints and overlap counts from the project's independent review of the ASCE workbook. No workbook, article, figures or continuous study dataset distributed. Null dates mean only the endpoint is documented here.",
+  "review": {
+    "report": 143,
+    "sha256": "02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32",
+    "toleranceIn": 0.11,
+    "prism": { "compared": 340, "within": 340 },
+    "planar": { "compared": 328, "within": 251, "maxIn": 0.863 },
+    "settlement": { "compared": 165, "within": 165 }
+  },
+  "figure10": { "rows": 187, "first": "2006-09-20", "last": "2020-07-09", "markerColumns": "B:BJ" },
+  "series": {
+    "satellite": {
+      "sheet": "Fig12,13",
+      "columns": "I:K",
+      "rows": 254,
+      "complete": 254,
+      "first": "2009-05-10",
+      "checkpoints": [["2017-03-01", -315.179, 154.883]]
+    },
+    "prism": {
+      "sheet": "Fig12,13",
+      "columns": "A:C",
+      "rows": 171,
+      "complete": 169,
+      "checkpoints": [[null, -414.417, 170.408]]
+    },
+    "planar": {
+      "sheet": "Fig12,13",
+      "columns": "E:G",
+      "rows": 166,
+      "complete": 165,
+      "checkpoints": [[null, -409.643, 178.669]]
+    },
+    "settlement": {
+      "sheet": "Fig10",
+      "columns": "A, BK",
+      "rows": 187,
+      "complete": 165,
+      "checkpoints": [
+        ["2009-05-11", 194.158, null],
+        ["2020-07-09", 400.604, null]
+      ]
+    }
+  }
+}

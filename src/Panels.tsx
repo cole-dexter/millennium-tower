@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -31,10 +31,18 @@ import {
   valueText,
   yearOf,
 } from './domain'
-import type { Archive, Series, Settings, Sources, Unit } from './domain'
+import type { Archive, Series, Settings, Sources, Unit, StudyKey } from './domain'
+import type { StudyLayer } from './studyData'
+import { ReportPanel, AnglePanel } from './Comparisons'
+import type { Changes } from './reports'
+import { studyDOI } from './angle'
 
-export type Panel = 'data' | 'method' | 'latest' | 'history' | 'share' | 'sources'
+export type Panel =
+  'data' | 'method' | 'latest' | 'history' | 'share' | 'sources' | 'changes' | 'angle' | 'study'
 const titles = {
+  changes: 'What changed since the last report?',
+  angle: 'Displacement equivalent at real scale',
+  study: 'Compare the original study',
   data: 'Data table',
   method: 'Methodology',
   latest: 'Latest readings',
@@ -44,7 +52,12 @@ const titles = {
 }
 const repo = 'https://github.com/cole-dexter/millennium-tower'
 
-interface PanelProps {
+export interface PanelProps {
+  workbook: StudyLayer[] | null
+  setWorkbook: (layers: StudyLayer[] | null) => void
+  studyChoice: StudyKey
+  compareStudy: (key: StudyKey, day: number) => void
+  summary: Changes
   name: Panel
   data: Archive
   sources: Sources | null
@@ -247,8 +260,9 @@ function Method({ data, show }: PanelProps) {
       </p>
       <p>
         Slate mentions satellite radar in its memo. The plotted legend identifies only prism and planar
-        paths. ESA’s separate line-of-sight radar observations cannot substitute for horizontal
-        components or absolute settlement.
+        paths. The <button onClick={() => show('study')}>Stewart study</button> has a separate
+        reconstruction of horizontal satellite components. ESA’s line-of-sight radar observations cannot
+        substitute for horizontal components or absolute settlement.
       </p>
       <h3>Foundation settlement</h3>
       <p>
@@ -275,9 +289,11 @@ function Method({ data, show }: PanelProps) {
       </p>
       <p>
         The glass model uses an approximate 100 × 150 ft plan, a 605 ft structural reference and 58
-        stories. Its roof, lights, surrounding blocks and cutaway are illustrative. A survey lever arm
-        could not be confirmed, so there is no tilt angle, structural deformation or damage model. The
-        plot and numerical readout never change with magnification.
+        stories. Its roof, lights, surrounding blocks and cutaway are illustrative. We derive no tilt
+        angle from architectural height. The equivalent angle uses{' '}
+        <Ext url={studyDOI}>Stewart’s 185.0 m height</Ext> above the mat for a complete, unflagged prism
+        offset from plumb. Survey continuity is unconfirmed. This cannot establish actual lean or
+        structural deformation. The plot and numerical readout never change with magnification.
       </p>
       <h3>Reading the charts</h3>
       <p>
@@ -455,6 +471,9 @@ function Latest({ data, jump, settings, show }: PanelProps) {
         instruments. Neither is the last roof or marker date.
       </p>
       <div className="panel-actions">
+        <button onClick={() => show('changes')}>
+          What changed since the last report? <ArrowRight />
+        </button>
         <button onClick={() => show('method')}>
           How to interpret these readings <CircleHelp />
         </button>
@@ -580,6 +599,9 @@ function Share({ settings }: PanelProps) {
   return (
     <>
       <p>The link preserves the date, series, units, camera preset, reference and display scale.</p>
+      {settings.study && (
+        <p>The study layer opens with public checkpoints. Private workbook rows stay in this tab.</p>
+      )}
       <input
         ref={field}
         className="share-url"
@@ -600,6 +622,17 @@ function Share({ settings }: PanelProps) {
 }
 
 const panels = {
+  changes: ReportPanel,
+  angle: AnglePanel,
+  study: lazy(() =>
+    import('./Study').catch(() => ({
+      default: () => (
+        <p role="alert">
+          The study could not load. Reload to retry. The Slate archive remains available.
+        </p>
+      ),
+    })),
+  ),
   data: DataTable,
   latest: Latest,
   method: Method,
@@ -624,7 +657,7 @@ export default function Panels(props: PanelProps) {
     <dialog
       ref={dialog}
       aria-labelledby="panel-title"
-      className={name === 'share' ? 'share-panel' : ''}
+      className={name + '-panel'}
       onCancel={close}
       onClick={(e) => {
         if (e.target === e.currentTarget) close()
@@ -639,25 +672,33 @@ export default function Panels(props: PanelProps) {
         </header>
         {name !== 'share' && (
           <nav aria-label="Explore the archive">
-            {(['latest', 'data', 'history', 'method', 'sources'] as const).map((key) => (
-              <button
-                key={key}
-                aria-current={key === name ? 'page' : undefined}
-                onClick={() => show(key)}
-              >
-                {key === 'history'
-                  ? 'Retrofit'
-                  : key === 'sources'
-                    ? 'Sources'
-                    : key === 'latest'
-                      ? 'Latest'
-                      : titles[key]}
-              </button>
-            ))}
+            {(['latest', 'data', 'changes', 'study', 'history', 'method', 'sources'] as const).map(
+              (key) => (
+                <button
+                  key={key}
+                  aria-current={key === name ? 'page' : undefined}
+                  onClick={() => show(key)}
+                >
+                  {key === 'study'
+                    ? 'Study'
+                    : key === 'changes'
+                      ? 'Changes'
+                      : key === 'history'
+                        ? 'Retrofit'
+                        : key === 'sources'
+                          ? 'Sources'
+                          : key === 'latest'
+                            ? 'Latest'
+                            : titles[key]}
+                </button>
+              ),
+            )}
           </nav>
         )}
         <div className="dialog-content" ref={content}>
-          <Content {...props} />
+          <Suspense fallback={<p role="status">Loading comparison…</p>}>
+            <Content {...props} />
+          </Suspense>
         </div>
       </div>
     </dialog>

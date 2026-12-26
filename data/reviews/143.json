@@ -2,6 +2,7 @@
   "report": 143,
   "sha256": "02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32",
   "rawSha256": "9b70b02ee7f82031a01e740afa2e56271dcf9635957156063856780b7572926d",
+  "snapshotSha256": "b6c774496e1a3dff8cba624546c5deb61dbb4d5808170dd40590350fab9c6987",
   "state": "reviewed",
   "counts": {"02":10550,"03":5421,"05":3096,"06":2328},
   "reviewDate": "2026-12-26",

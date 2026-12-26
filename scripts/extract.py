@@ -29,6 +29,14 @@ ROOF = {
 HEADER = ("report", "figure", "path", "label", "vertex", "x_pt", "y_pt")
 
 
+def accepted_report():
+    number = json.loads((ROOT / "data/accepted.json").read_bytes())["current"][
+        "source"
+    ]["number"]
+    require(type(number) is int and number > 0, "Invalid accepted report")
+    return number
+
+
 def color(path) -> str:
     return "".join(f"{round(c * 255):02x}" for c in path.get("color") or ())
 
@@ -201,7 +209,9 @@ def extract(pdf: Path, review: dict) -> bytes:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
-    parser.add_argument("--review", type=Path, default=ROOT / "data/reviews/143.json")
+    parser.add_argument(
+        "--review", type=Path, default=ROOT / f"data/reviews/{accepted_report()}.json"
+    )
     args = parser.parse_args()
     review = json.loads(args.review.read_text())
     data = extract(args.pdf, review)

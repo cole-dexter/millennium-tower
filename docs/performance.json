@@ -12,53 +12,53 @@
   "cache": "new browser context for each sample, one Chromium process",
   "server": "Vite production preview on loopback",
   "median": {
-    "readingMs": 178,
-    "modelMs": 510,
-    "firstContentfulPaintMs": 56,
+    "readingMs": 165,
+    "modelMs": 599,
+    "firstContentfulPaintMs": 48,
     "requestCount": 9,
-    "transferBytes": 375951,
-    "decodedBytes": 1436143
+    "transferBytes": 386140,
+    "decodedBytes": 1468289
   },
   "samples": [
     {
-      "readingMs": 234,
-      "modelMs": 793,
-      "firstContentfulPaintMs": 128,
+      "readingMs": 283,
+      "modelMs": 3298,
+      "firstContentfulPaintMs": 112,
       "requestCount": 9,
-      "transferBytes": 375951,
-      "decodedBytes": 1436143
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
     },
     {
-      "readingMs": 166,
-      "modelMs": 498,
-      "firstContentfulPaintMs": 52,
+      "readingMs": 165,
+      "modelMs": 599,
+      "firstContentfulPaintMs": 44,
       "requestCount": 9,
-      "transferBytes": 375951,
-      "decodedBytes": 1436143
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
     },
     {
-      "readingMs": 178,
-      "modelMs": 491,
-      "firstContentfulPaintMs": 56,
-      "requestCount": 9,
-      "transferBytes": 375951,
-      "decodedBytes": 1436143
-    },
-    {
-      "readingMs": 302,
-      "modelMs": 806,
+      "readingMs": 290,
+      "modelMs": 1133,
       "firstContentfulPaintMs": 64,
       "requestCount": 9,
-      "transferBytes": 375951,
-      "decodedBytes": 1436143
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
     },
     {
-      "readingMs": 161,
-      "modelMs": 510,
+      "readingMs": 162,
+      "modelMs": 491,
       "firstContentfulPaintMs": 48,
       "requestCount": 9,
-      "transferBytes": 375951,
-      "decodedBytes": 1436143
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 150,
+      "modelMs": 551,
+      "firstContentfulPaintMs": 32,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
     }
   ]
 }

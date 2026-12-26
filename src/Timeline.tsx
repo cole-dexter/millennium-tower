@@ -27,15 +27,37 @@ import {
   yearOf,
 } from './domain'
 import type { Series, Sample, Settings, Unit } from './domain'
+import { studyReading, studyText } from './studyData'
+import type { StudyLayer } from './studyData'
 
 const aColor = '#6be5c4',
   bColor = '#ffb479'
 const xFor = (s: Series, d: number) => (d - first(s)) / (last(s) - first(s))
-export function scales(s: Series, unit: Unit) {
+export function studyStops(s: Series, overlay?: StudyLayer): Series {
+  if (!overlay) return s
+  const points = new Map(s.points.map((p) => [p.day, p]))
+  for (const p of overlay.points) {
+    if (
+      p.day === null ||
+      p.day < first(s) ||
+      p.day > last(s) ||
+      points.has(p.day) ||
+      (p.a === null && p.b === null)
+    )
+      continue
+    points.set(p.day, { day: p.day, a: null, b: null, flag: '' })
+  }
+  return { ...s, points: [...points.values()].sort((a, b) => a.day - b.day) }
+}
+export function scales(s: Series, unit: Unit, overlay?: StudyLayer) {
   const nums = s.points
     .flatMap((p) => [p.a, p.b])
     .filter((v): v is number => v !== null)
     .map((v) => converted(v, unit))
+  for (const p of overlay?.points ?? []) {
+    if (p.day === null || p.day < first(s) || p.day > last(s)) continue
+    for (const mm of [p.a, p.b]) if (mm !== null) nums.push(converted(mm / 25.4, unit))
+  }
   const low = Math.min(...nums, 0),
     high = Math.max(...nums, 0)
   const step =
@@ -54,6 +76,7 @@ export function scales(s: Series, unit: Unit) {
 }
 
 interface PlotProps {
+  overlay?: StudyLayer
   s: Series
   unit: Unit
   width: number
@@ -63,8 +86,8 @@ interface PlotProps {
 
 // Use a calendar x-axis, independent of dense survey windows. Never bridge
 // a missing axis, long gap or flagged segment in illustration mode.
-const Plot = memo(function Plot({ s, unit, width, height, illustrate }: PlotProps) {
-  const { y, labels } = scales(s, unit)
+const Plot = memo(function Plot({ s, unit, width, height, illustrate, overlay }: PlotProps) {
+  const { y, labels } = scales(s, unit, overlay)
   const roof = s.layer === 'roof'
   const start = yearOf(first(s)),
     end = yearOf(last(s))
@@ -169,11 +192,34 @@ const Plot = memo(function Plot({ s, unit, width, height, illustrate }: PlotProp
       })}
       {lines('a', aColor)}
       {roof && lines('b', bColor)}
+      {overlay && (
+        <g data-testid="study-points" fill="#151728" strokeWidth="1.3">
+          {overlay.points.map((p) =>
+            p.day === null || p.day < first(s) || p.day > last(s) ? null : (
+              <g key={p.day} transform={`translate(${xFor(s, p.day) * width},0)`}>
+                {[p.a, p.b].map((mm, i) =>
+                  mm === null ? null : (
+                    <path
+                      key={i}
+                      transform={`translate(0,${y(converted(mm / 25.4, unit)) * height})`}
+                      d={
+                        overlay.points.length > 4 ? 'M0 -2.2L2.2 0 0 2.2 -2.2 0Z' : 'M0 -5L5 0 0 5 -5 0Z'
+                      }
+                      stroke={i ? '#ffcaa4' : '#ceb7ff'}
+                    />
+                  ),
+                )}
+              </g>
+            ),
+          )}
+        </g>
+      )}
     </g>
   )
 })
 
 interface TimelineProps {
+  overlay?: StudyLayer
   s: Series
   value: Sample
   settings: Settings
@@ -184,6 +230,7 @@ interface TimelineProps {
 }
 
 export default function Timeline({
+  overlay,
   s,
   value,
   settings,
@@ -200,14 +247,15 @@ export default function Timeline({
   const start = first(s),
     end = last(s)
   const { width, height } = size
-  const { y } = useMemo(() => scales(s, unit), [s, unit])
+  const { y } = useMemo(() => scales(s, unit, overlay), [s, unit, overlay])
+  const stops = useMemo(() => studyStops(s, overlay), [s, overlay])
   const roof = s.layer === 'roof'
-  const snap = (d: number) => (illustrate ? clamp(d, start, end) : nearest(s.points, d))
+  const snap = (d: number) => (illustrate ? clamp(d, start, end) : nearest(stops.points, d))
   const choose = (d: number) => {
     setHover(null)
     patch({ day: d })
   }
-  const move = (direction: number) => choose(adjacent(s, day, direction))
+  const move = (direction: number) => choose(adjacent(stops, day, direction))
 
   useLayoutEffect(() => {
     const block = root.current!
@@ -224,14 +272,14 @@ export default function Timeline({
       toggle(false)
       return
     }
-    const next = adjacent(s, day, 1)
+    const next = adjacent(stops, day, 1)
     const delta = next - day
     const between = illustrate && delta > 1 && read(s, day + 1, true).kind === 'illustrated'
     const target = between ? Math.min(day + Math.max(1, Math.ceil(delta / 6)), next) : next
     const delay = clamp((target - day) * 36, 85, 550) / speed
     const timer = window.setTimeout(() => patch({ day: target }, true), delay)
     return () => window.clearTimeout(timer)
-  }, [day, playing, end, s, illustrate, patch, speed, toggle])
+  }, [day, playing, end, s, stops, illustrate, patch, speed, toggle])
   function key(e: KeyboardEvent<HTMLInputElement>) {
     const n =
       e.key === 'ArrowLeft' || e.key === 'ArrowDown'
@@ -255,6 +303,8 @@ export default function Timeline({
   }
   const x = xFor(s, day) * width
   const preview = hover === null ? null : read(s, hover, illustrate)
+  const studyPreview = preview && studyReading(overlay, preview.day)
+  const studyNow = studyReading(overlay, day)
   return (
     <section className="timeline" aria-label="Survey timeline">
       <div className="playback">
@@ -335,6 +385,8 @@ export default function Timeline({
           <label className="checkbox">
             <input
               type="checkbox"
+              disabled={!!overlay}
+              title={overlay ? 'Remove the study layer to interpolate the Slate series' : undefined}
               checked={illustrate}
               onChange={(e) =>
                 patch({
@@ -350,7 +402,14 @@ export default function Timeline({
         <div ref={root} className="chart-stage" data-testid="plot">
           {width > 0 && (
             <svg width="100%" height="100%" overflow="visible" aria-hidden="true">
-              <Plot s={s} width={width} height={height} unit={unit} illustrate={illustrate} />
+              <Plot
+                s={s}
+                overlay={overlay}
+                width={width}
+                height={height}
+                unit={unit}
+                illustrate={illustrate}
+              />
               {preview && (
                 <line
                   x1={xFor(s, preview.day) * width}
@@ -394,13 +453,18 @@ export default function Timeline({
               {displayDate(preview.day)}
               <b>
                 {preview.kind === 'unavailable'
-                  ? 'No reading'
+                  ? overlay
+                    ? 'No Slate reading'
+                    : 'No reading'
                   : (preview.kind === 'illustrated' ? 'Illustration ' : '≈ ') +
                     valueText(preview.a, unit, s.decimals) +
                     (roof ? ' / ' + valueText(preview.b, unit, s.decimals) : '') +
                     ' ' +
                     unit}
               </b>
+              {studyPreview && (
+                <b className="study-tip">Stewart · {studyText(studyPreview, roof, unit)}</b>
+              )}
             </div>
           )}
           <input
@@ -410,7 +474,12 @@ export default function Timeline({
             step="1"
             value={day}
             aria-label="Survey timeline"
-            aria-valuetext={displayDate(day) + ', ' + value.kind}
+            aria-valuetext={
+              displayDate(day) +
+              ', ' +
+              value.kind +
+              (studyNow ? ', Stewart ' + studyText(studyNow, roof, unit) : '')
+            }
             onChange={(e) => choose(snap(e.currentTarget.valueAsNumber))}
             onKeyDown={key}
             onPointerMove={(e) => {
