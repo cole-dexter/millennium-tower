@@ -1002,8 +1002,8 @@
       "sha256": "8bc7fcb27c45a11393df999b66cf98220a1bd8a2c8123aaa0fcc73ab6f034e0e",
       "bytes": 14211362,
       "pages": 22,
-      "caution": "City entry and Fig. 020-02 identify 020. Page 1 subject says 019. Used for schematic dimensions only.",
-      "retrieved": "2026-12-26"
+      "retrieved": "2026-12-26",
+      "caution": "City entry and Fig. 020-02 identify 020. Page 1 subject says 019. Used for schematic dimensions only."
     },
     {
       "number": 19,
@@ -1176,6 +1176,18 @@
       "name": "Stewart et al. (2023) · Foundation Settlement and Tilt of Millennium Tower in San Francisco, California",
       "url": "https://doi.org/10.1061/JGGEFK.GTENG-10244",
       "use": "Journal of Geotechnical and Geoenvironmental Engineering 149(6), 05023002. Bibliography verified with Crossref. The UC archive does not provide a downloadable paper or dataset."
+    },
+    {
+      "key": "discussion-lu",
+      "name": "Ye Lu (2024) · Discussion of the foundation settlement and tilt case history",
+      "url": "https://doi.org/10.1061/JGGEFK.GTENG-12078",
+      "use": "Journal of Geotechnical and Geoenvironmental Engineering 150(10), 07024014. Bibliographic context only."
+    },
+    {
+      "key": "discussion-tan",
+      "name": "Yong Tan (2024) · Discussion of the foundation settlement and tilt case history",
+      "url": "https://doi.org/10.1061/JGGEFK.GTENG-12088",
+      "use": "Journal of Geotechnical and Geoenvironmental Engineering 150(10), 07024015. Bibliographic context only."
     },
     {
       "key": "closure",
