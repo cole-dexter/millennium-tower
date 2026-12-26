@@ -16,6 +16,7 @@ import tempfile
 import time
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -132,6 +133,10 @@ def parse_index(blob: bytes) -> list[dict]:
             "url": doc["file"],
             "supplements": desc.supplements,
         }
+        # A City catalogue date is neither the memo date nor a survey date.
+        if doc.get("published_date"):
+            published = date.fromisoformat(doc["published_date"]).isoformat()
+            result[number]["cityPublished"] = published
     if not result or sorted(result) != list(range(1, max(result) + 1)):
         raise ReviewRequired("Missing numbered entries. Compare with DBI manually.")
     if sorted(links) != sorted(page_html.supplements):
@@ -238,7 +243,10 @@ def compare(old: list[dict], new: list[dict]) -> list[dict]:
         reason = None
         if not before:
             reason = "new"
-        elif any(before[k] != row[k] for k in ("url", "cityId", "supplements")):
+        elif any(
+            before.get(k) != row.get(k)
+            for k in ("url", "cityId", "supplements", "cityPublished")
+        ):
             reason = "listing changed"
         elif row.get("sha256") and before.get("sha256") != row["sha256"]:
             reason = "content revised" if before.get("sha256") else "first retrieval"
@@ -255,7 +263,11 @@ def discover(
     changed = compare(old, current)
     # Prioritize new documents, then detect in-place revision of the latest
     # and rotate across other reviewed files. Never crawl the archive in bulk.
-    reviewed = sorted(o["number"] for o in old if o.get("sha256"))
+    reviewed = sorted(
+        o["number"]
+        for o in old
+        if o.get("sha256") and o["number"] != current[0]["number"]
+    )
     rotation = [reviewed[(today.toordinal() // 7) % len(reviewed)]] if reviewed else []
     wanted = (
         ids
@@ -265,14 +277,18 @@ def discover(
             )
         )[:MAX_DOCS]
     )
-    if len(wanted) > MAX_DOCS or set(wanted) - {r["number"] for r in current}:
-        raise ReviewRequired(f"Choose up to {MAX_DOCS} listed report numbers")
+    if (
+        len(wanted) != len(set(wanted))
+        or len(wanted) > MAX_DOCS
+        or set(wanted) - {r["number"] for r in current}
+    ):
+        raise ReviewRequired(f"Choose up to {MAX_DOCS} distinct listed report numbers")
     for entry in current:
         if entry["number"] in wanted:
             pdf = reader.get(entry["url"])
             digest = sha(pdf)
             atomic(directory / f"{digest}.pdf", pdf)
-            entry.update(sha256=digest, bytes=len(pdf))
+            entry.update(sha256=digest, bytes=len(pdf), retrieved=today.isoformat())
     changes = compare(old, current)
     result = {
         "status": "review required" if changes else "no change in checked files",
@@ -304,7 +320,14 @@ def main():
         result = discover(old, PublicReader(), REVIEW, args.report, today)
         status = {k: v for k, v in result.items() if k != "reports"}
         code = 2 if result["changes"] else 0
-    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+    except (
+        OSError,
+        HTTPException,
+        ValueError,
+        KeyError,
+        TypeError,
+        RecursionError,
+    ) as exc:
         status = {
             "status": "unavailable",
             "checked": today.isoformat(),

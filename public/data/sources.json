@@ -14,7 +14,8 @@
       "asOf": "2026-07-23",
       "sha256": "02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32",
       "bytes": 49747169,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 142,
@@ -25,7 +26,8 @@
       "asOf": "2026-04-20",
       "sha256": "b46ff4f0d518f95a6dea86122e782a3774a4a7d29c50b81cbfdc0b4d9aba34c8",
       "bytes": 70131775,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 141,
@@ -36,7 +38,8 @@
       "asOf": "2026-01-23",
       "sha256": "59cdba186185a19ec3107efe8d515d28354276ab4d1a5f8cdc98ec7718d1d3bb",
       "bytes": 63656718,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 140,
@@ -47,7 +50,8 @@
       "asOf": "2025-10-20",
       "sha256": "6eaf8439be07856e04f97bb70ac640c03ee04d3c93d10a1994984d76b99540d9",
       "bytes": 64317103,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 139,
@@ -58,7 +62,8 @@
       "asOf": "2025-07-23",
       "sha256": "9872d94677b3223d83babe810e348e7b366c6ba53ec0561c1898c8851931c22e",
       "bytes": 52907826,
-      "pages": 19
+      "pages": 19,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 138,
@@ -69,7 +74,8 @@
       "asOf": "2025-04-24",
       "sha256": "f6c717734fbff66bd7ab3b76154c361691616b35d2f90a6f1e334b2ea273c55f",
       "bytes": 42902709,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 137,
@@ -80,7 +86,8 @@
       "asOf": "2025-01-24",
       "sha256": "33e15bcf48c16cdc1d2ebf0e8114f4bf86bf6c5cb9184792f71488b0ff6a26b4",
       "bytes": 56460899,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 136,
@@ -103,7 +110,8 @@
       "asOf": "2024-06-17",
       "sha256": "ec58d7c2d0d59b398e843bb9c60029300eec7aa45aab52a43128e6b05604dcc2",
       "bytes": 55378372,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 133,
@@ -156,7 +164,8 @@
       "asOf": "2023-11-28",
       "sha256": "6d463e021474126e72c7736364d7ed58ba5b7fe20d42362b7d7e0a6caa04f2f6",
       "bytes": 50892038,
-      "pages": 20
+      "pages": 20,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 125,
@@ -245,7 +254,8 @@
       "asOf": "2023-07-05",
       "sha256": "09e959efef8fd673f400091446b99c28ee2dbd513fd29756daf33e0ac898d1b5",
       "bytes": 78546427,
-      "pages": 23
+      "pages": 23,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 112,
@@ -434,7 +444,8 @@
       "asOf": "2023-01-24",
       "sha256": "161bced6da72df23d4f1c3d790db7453a18c6c56e43ff0c389c9bb0602943af4",
       "bytes": 65699311,
-      "pages": 23
+      "pages": 23,
+      "retrieved": "2026-12-26"
     },
     {
       "number": 89,
@@ -466,7 +477,8 @@
       "url": "https://media.api.sf.gov/documents/20230103_Monitoring_Report_086.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2023-01/20230103%20Monitoring%20Report%20086S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2023-01-03"
     },
     {
       "number": 85,
@@ -474,7 +486,8 @@
       "url": "https://media.api.sf.gov/documents/20221221_Monitoring_Report_085.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2023-01/20221221%20Monitoring%20Report%20085S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-12-21"
     },
     {
       "number": 84,
@@ -482,7 +495,8 @@
       "url": "https://media.api.sf.gov/documents/20221214_Monitoring_Report_084.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2023-01/20221214%20Monitoring%20Report%20084S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-12-14"
     },
     {
       "number": 83,
@@ -490,7 +504,8 @@
       "url": "https://media.api.sf.gov/documents/20221207_Monitoring_Report_083.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-12/20221207%20Monitoring%20Report%20083S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-12-08"
     },
     {
       "number": 82,
@@ -498,7 +513,8 @@
       "url": "https://media.api.sf.gov/documents/20221130_Monitoring_Report_082_0.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-12/20221130%20Monitoring%20Report%20082S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-12-05"
     },
     {
       "number": 81,
@@ -506,7 +522,8 @@
       "url": "https://media.api.sf.gov/documents/20221123_Monitoring_Report_081.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-11/20221123%20Monitoring%20Report%20081S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-11-23"
     },
     {
       "number": 80,
@@ -514,7 +531,8 @@
       "url": "https://media.api.sf.gov/documents/20221116_Monitoring_Report_080_0.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-11/20221117%20Monitoring%20Report%20080S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-11-17"
     },
     {
       "number": 79,
@@ -522,7 +540,8 @@
       "url": "https://media.api.sf.gov/documents/20221109_Monitoring_Report_079.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-11/20221111%20Monitoring%20Report%20079S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-11-14"
     },
     {
       "number": 78,
@@ -530,7 +549,8 @@
       "url": "https://media.api.sf.gov/documents/20221102_Monitoring_Report_078.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-11/20221102%20Monitoring%20Report%20078S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-11-04"
     },
     {
       "number": 77,
@@ -538,7 +558,8 @@
       "url": "https://media.api.sf.gov/documents/20221026_Monitoring_Report_077.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-10/20221027%20Monitoring%20Report%20077S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-10-31"
     },
     {
       "number": 76,
@@ -546,7 +567,8 @@
       "url": "https://media.api.sf.gov/documents/20221019_Monitoring_Report_076.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-10/20221019%20Monitoring%20Report%20076S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-10-21"
     },
     {
       "number": 75,
@@ -554,7 +576,8 @@
       "url": "https://media.api.sf.gov/documents/20221012_Monitoring_Report_075.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-10/20221012%20Monitoring%20Report%20075S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-10-13"
     },
     {
       "number": 74,
@@ -562,7 +585,8 @@
       "url": "https://media.api.sf.gov/documents/20221005_Monitoring_Report_074.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-10/20221005%20Monitoring%20Report%20074S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-10-06"
     },
     {
       "number": 73,
@@ -570,7 +594,8 @@
       "url": "https://media.api.sf.gov/documents/20220928_Monitoring_Report_073.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-10/20220929%20Monitoring%20Report%20073S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-10-03"
     },
     {
       "number": 72,
@@ -578,7 +603,8 @@
       "url": "https://media.api.sf.gov/documents/20220921_Monitoring_Report_072.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-10/20220921%20Monitoring%20Report%20072S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-10-06"
     },
     {
       "number": 71,
@@ -586,7 +612,8 @@
       "url": "https://media.api.sf.gov/documents/20220914_Monitoring_Report_071.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-09/20220916%20Monitoring%20Report%20071S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-09-16"
     },
     {
       "number": 70,
@@ -594,7 +621,8 @@
       "url": "https://media.api.sf.gov/documents/20220907_Monitoring_Report_070.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-09/20220907%20Monitoring%20Report%20070S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-09-09"
     },
     {
       "number": 69,
@@ -602,7 +630,8 @@
       "url": "https://media.api.sf.gov/documents/20220831_Monitoring_Report_069.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-09/20220901%20Monitoring%20Report%20069S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-09-02"
     },
     {
       "number": 68,
@@ -610,7 +639,8 @@
       "url": "https://media.api.sf.gov/documents/20220825_Monitoring_Report_068.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220825%20Monitoring%20Report%20068S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-08-25"
     },
     {
       "number": 67,
@@ -618,7 +648,8 @@
       "url": "https://media.api.sf.gov/documents/20220817_Monitoring_Report_067.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220817%20Monitoring%20Report%20067_0.pdf"
-      ]
+      ],
+      "cityPublished": "2022-08-17"
     },
     {
       "number": 66,
@@ -626,7 +657,8 @@
       "url": "https://media.api.sf.gov/documents/20220810_Monitoring_Report_066.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220810%20Monitoring%20Report%20066S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-08-11"
     },
     {
       "number": 65,
@@ -634,7 +666,8 @@
       "url": "https://media.api.sf.gov/documents/20220803_Monitoring_Report_065_0.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220803%20Monitoring%20Report%20065S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-08-03"
     },
     {
       "number": 64,
@@ -642,7 +675,8 @@
       "url": "https://media.api.sf.gov/documents/20220727_Monitoring_Report_064.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220727%20Monitoring%20Report%20064S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-07-27"
     },
     {
       "number": 63,
@@ -650,7 +684,8 @@
       "url": "https://media.api.sf.gov/documents/20220720_Monitoring_Report_063.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220720%20Monitoring%20Report%20063S_SecExc.pdf"
-      ]
+      ],
+      "cityPublished": "2022-07-20"
     },
     {
       "number": 62,
@@ -658,7 +693,8 @@
       "url": "https://media.api.sf.gov/documents/20220713_Monitoring_Report_062_1.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220713%20Monitoring%20Report%20062.pdf"
-      ]
+      ],
+      "cityPublished": "2022-07-13"
     },
     {
       "number": 61,
@@ -666,7 +702,8 @@
       "url": "https://media.api.sf.gov/documents/20220705_Monitoring_Report_061.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/20220705%20Monitoring%20Report%20061S_SecExc_0.pdf"
-      ]
+      ],
+      "cityPublished": "2022-07-05"
     },
     {
       "number": 60,
@@ -674,7 +711,8 @@
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_60.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/Monitoring%20Report%2060%20Supplemental.pdf"
-      ]
+      ],
+      "cityPublished": "2022-06-28"
     },
     {
       "number": 59,
@@ -682,7 +720,8 @@
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_59.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/Monitoring%20Report%2059%20Supplemental.pdf"
-      ]
+      ],
+      "cityPublished": "2022-06-21"
     },
     {
       "number": 58,
@@ -690,360 +729,420 @@
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_58.pdf",
       "supplements": [
         "https://sf.gov/sites/default/files/2022-08/Monitoring%20Report%2058%20Supplemental.pdf"
-      ]
+      ],
+      "cityPublished": "2022-06-14"
     },
     {
       "number": 57,
       "cityId": 7008,
       "url": "https://media.api.sf.gov/documents/20220608_Monitoring_Report_057.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-06-07"
     },
     {
       "number": 56,
       "cityId": 7009,
       "url": "https://media.api.sf.gov/documents/20220601_Monitoring_Report_056.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-05-31"
     },
     {
       "number": 55,
       "cityId": 7010,
       "url": "https://media.api.sf.gov/documents/20220525_Monitoring_Report_055.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-05-24"
     },
     {
       "number": 54,
       "cityId": 7011,
       "url": "https://media.api.sf.gov/documents/20220520_Monitoring_Report_054.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-05-17"
     },
     {
       "number": 53,
       "cityId": 7012,
       "url": "https://media.api.sf.gov/documents/20220511_Monitoring_Report_053.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-05-10"
     },
     {
       "number": 52,
       "cityId": 7013,
       "url": "https://media.api.sf.gov/documents/20220504_Monitoring_Report_052.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-05-03"
     },
     {
       "number": 51,
       "cityId": 7021,
       "url": "https://media.api.sf.gov/documents/202200427_Monitoring_Report_051.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-04-26"
     },
     {
       "number": 50,
       "cityId": 7022,
       "url": "https://media.api.sf.gov/documents/202200420_Monitoring_Report_050.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-04-19"
     },
     {
       "number": 49,
       "cityId": 7023,
       "url": "https://media.api.sf.gov/documents/202200413_Monitoring_Report_049.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-04-11"
     },
     {
       "number": 48,
       "cityId": 7024,
       "url": "https://media.api.sf.gov/documents/202200406_Monitoring_Report_048.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-04-04"
     },
     {
       "number": 47,
       "cityId": 7025,
       "url": "https://media.api.sf.gov/documents/Mointoring_Report_no_47.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-03-29"
     },
     {
       "number": 46,
       "cityId": 7026,
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_No._46.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-03-22"
     },
     {
       "number": 45,
       "cityId": 7027,
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_No._045.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-03-15"
     },
     {
       "number": 44,
       "cityId": 7028,
       "url": "https://media.api.sf.gov/documents/Mointoring_Report_No._44.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-03-08"
     },
     {
       "number": 43,
       "cityId": 7029,
       "url": "https://media.api.sf.gov/documents/202200302_Monitoring_Report_043.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-02-28"
     },
     {
       "number": 42,
       "cityId": 7030,
       "url": "https://media.api.sf.gov/documents/20220224_Monitoring_Report_042.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-02-23"
     },
     {
       "number": 41,
       "cityId": 7031,
       "url": "https://media.api.sf.gov/documents/20220216_Monitoring_Report_041.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-02-14"
     },
     {
       "number": 40,
       "cityId": 7032,
       "url": "https://media.api.sf.gov/documents/20220209_Monitoring_Report_040.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-02-07"
     },
     {
       "number": 39,
       "cityId": 7033,
       "url": "https://media.api.sf.gov/documents/20220202_Monitoring_Report_039.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-01-31"
     },
     {
       "number": 38,
       "cityId": 7034,
       "url": "https://media.api.sf.gov/documents/20220126_Monitoring_Report_038.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-01-24"
     },
     {
       "number": 37,
       "cityId": 7035,
       "url": "https://media.api.sf.gov/documents/20220119_Monitoring_Report_037.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-01-17"
     },
     {
       "number": 36,
       "cityId": 7036,
       "url": "https://media.api.sf.gov/documents/20220112_Monitoring_Report_036.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-01-10"
     },
     {
       "number": 35,
       "cityId": 7038,
       "url": "https://media.api.sf.gov/documents/20220104_Monitoring_Report_035.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-01-03"
     },
     {
       "number": 34,
       "cityId": 7039,
       "url": "https://media.api.sf.gov/documents/2021122120Monitoring20Report20034_OqVirDo.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-12-20"
     },
     {
       "number": 33,
       "cityId": 7072,
       "url": "https://media.api.sf.gov/documents/20211214_Monitoring_Report_033.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-12-12"
     },
     {
       "number": 32,
       "cityId": 7073,
       "url": "https://media.api.sf.gov/documents/20211207_Monitoring_Report_032.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-12-06"
     },
     {
       "number": 31,
       "cityId": 7074,
       "url": "https://media.api.sf.gov/documents/20211201_Monitoring_Report_031.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-11-29"
     },
     {
       "number": 30,
       "cityId": 7075,
       "url": "https://media.api.sf.gov/documents/20211123_Monitoring_Report_030.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-11-22"
     },
     {
       "number": 29,
       "cityId": 7076,
       "url": "https://media.api.sf.gov/documents/20211116_Monitoring_Report_029.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-11-14"
     },
     {
       "number": 28,
       "cityId": 7114,
       "url": "https://media.api.sf.gov/documents/20211111_Monitoring_Report_028.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-11-09"
     },
     {
       "number": 27,
       "cityId": 7115,
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_No._27.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-11-02"
     },
     {
       "number": 26,
       "cityId": 7116,
       "url": "https://media.api.sf.gov/documents/20211027_Monitoring_Report_026.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-10-25"
     },
     {
       "number": 25,
       "cityId": 7117,
       "url": "https://media.api.sf.gov/documents/20211018_Monitoring_Report_025.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-10-18"
     },
     {
       "number": 24,
       "cityId": 7118,
       "url": "https://media.api.sf.gov/documents/20211013_Monitoring_Report_024.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-10-12"
     },
     {
       "number": 23,
       "cityId": 7119,
       "url": "https://media.api.sf.gov/documents/20211006_Monitoring_Report_023.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-10-05"
     },
     {
       "number": 22,
       "cityId": 7120,
       "url": "https://media.api.sf.gov/documents/Monitoring_Report_No_22.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-09-28"
     },
     {
       "number": 21,
       "cityId": 7121,
       "url": "https://media.api.sf.gov/documents/20210922_Monitoring_Report_021.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2022-09-21"
     },
     {
       "number": 20,
       "cityId": 7122,
       "url": "https://media.api.sf.gov/documents/20210915_Monitoring_Report_020.pdf",
       "supplements": [],
+      "cityPublished": "2022-09-14",
       "issued": "2021-09-15",
       "asOf": "2021-09-14",
       "sha256": "8bc7fcb27c45a11393df999b66cf98220a1bd8a2c8123aaa0fcc73ab6f034e0e",
       "bytes": 14211362,
       "pages": 22,
-      "caution": "City entry and Fig. 020-02 identify 020. Page 1 subject says 019. Used for schematic dimensions only."
+      "caution": "City entry and Fig. 020-02 identify 020. Page 1 subject says 019. Used for schematic dimensions only.",
+      "retrieved": "2026-12-26"
     },
     {
       "number": 19,
       "cityId": 7123,
       "url": "https://media.api.sf.gov/documents/20210908_Monitoring_Report_019.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-09-07"
     },
     {
       "number": 18,
       "cityId": 7126,
       "url": "https://media.api.sf.gov/documents/Mointoring_Report_18.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-08-30"
     },
     {
       "number": 17,
       "cityId": 7127,
       "url": "https://media.api.sf.gov/documents/20210826_Monitoring_Report_017.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-08-25"
     },
     {
       "number": 16,
       "cityId": 7128,
       "url": "https://media.api.sf.gov/documents/20210818_Monitoring_Report_016.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-08-18"
     },
     {
       "number": 15,
       "cityId": 7129,
       "url": "https://media.api.sf.gov/documents/20210813_Monitoring_Report_015.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-08-13"
     },
     {
       "number": 14,
       "cityId": 7130,
       "url": "https://media.api.sf.gov/documents/20210806_Monitoring_Report_014.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-08-06"
     },
     {
       "number": 13,
       "cityId": 7131,
       "url": "https://media.api.sf.gov/documents/20210730_Monitoring_Report_013.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-06-29"
     },
     {
       "number": 12,
       "cityId": 7132,
       "url": "https://media.api.sf.gov/documents/20210726_Monitoring_Report_012.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-06-23"
     },
     {
       "number": 11,
       "cityId": 7134,
       "url": "https://media.api.sf.gov/documents/20210719_Monitoring_Report_011.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-07-16"
     },
     {
       "number": 10,
       "cityId": 7135,
       "url": "https://media.api.sf.gov/documents/20210712_Monitoring_Report_010.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-07-09"
     },
     {
       "number": 9,
       "cityId": 7136,
       "url": "https://media.api.sf.gov/documents/20210706_Monitoring_Report_009.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-07-02"
     },
     {
       "number": 8,
       "cityId": 7137,
       "url": "https://media.api.sf.gov/documents/20210628_Monitoring_Report_008.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-06-25"
     },
     {
       "number": 7,
       "cityId": 7138,
       "url": "https://media.api.sf.gov/documents/20210623_Monitoring_Report_007.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-06-17"
     },
     {
       "number": 6,
       "cityId": 7139,
       "url": "https://media.api.sf.gov/documents/20210614_Monitoring_Report_006.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-06-11"
     },
     {
       "number": 5,
       "cityId": 7140,
       "url": "https://media.api.sf.gov/documents/20210607_Monitoring_Report_005.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-06-04"
     },
     {
       "number": 4,
       "cityId": 7141,
       "url": "https://media.api.sf.gov/documents/20210531_Monitoring_Report_004.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-05-28"
     },
     {
       "number": 3,
       "cityId": 7142,
       "url": "https://media.api.sf.gov/documents/20210524_Monitoring_Report_003_1.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-05-21"
     },
     {
       "number": 2,
       "cityId": 7143,
       "url": "https://media.api.sf.gov/documents/20210517_Monitoring_Report_002.pdf",
-      "supplements": []
+      "supplements": [],
+      "cityPublished": "2021-05-14"
     },
     {
       "number": 1,
       "cityId": 7144,
       "url": "https://media.api.sf.gov/documents/20210510_Monitoring_Report_001.pdf",
       "supplements": [],
+      "cityPublished": "2021-05-07",
       "issued": "2021-05-10",
       "asOf": "2021-05-07",
       "sha256": "35daaadd449d297b44b681432ae14c09c8a78bb095fbcaf303f037e807d82d82",
       "bytes": 11554012,
-      "pages": 7
+      "pages": 7,
+      "retrieved": "2026-12-26"
     }
   ],
   "references": [

@@ -7,6 +7,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from discover import (
+    CATALOG,
     INDEX,
     REVIEW,
     ROOT,
@@ -52,13 +53,36 @@ def describe(path: Path, report: int) -> dict:
         return meta
 
 
-def catalog(index: Path, folder: Path, checked: str) -> dict:
+def catalog(index: Path, folder: Path, checked: str, prior: Path = CATALOG) -> dict:
     blob = index.read_bytes()
     rows = parse_index(blob)
+    previous = (
+        {r["number"]: r for r in json.loads(prior.read_text())["reports"]}
+        if prior.is_file()
+        else {}
+    )
     for row in rows:
         path = folder / f"{row['number']}.pdf"
+        old = previous.get(row["number"])
         if path.is_file():
-            row.update(describe(path, row["number"]))
+            row.update(describe(path, row["number"]), retrieved=checked)
+        elif old and "sha256" in old:
+            if old["cityId"] != row["cityId"] or old["url"] != row["url"]:
+                raise ReviewRequired(
+                    "Previously retrieved document was relisted. Recheck the file."
+                )
+            # Retain a past retrieval, including its own date, without
+            # implying that the PDF was downloaded again with this listing.
+            keys = [
+                "issued",
+                "asOf",
+                "sha256",
+                "bytes",
+                "pages",
+                "retrieved",
+                "caution",
+            ]
+            row.update({k: old[k] for k in keys if k in old})
     refs = json.loads((ROOT / "data/references.json").read_text())
     return {
         "index": INDEX,

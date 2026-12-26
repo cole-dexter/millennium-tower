@@ -24,6 +24,7 @@ from discover import (
     sha,
 )
 from extract import HEADER, MARKERS, require
+from reconcile import review_revisions
 
 REVIEW_FILE = ROOT / "data/reviews/143.json"
 PUBLIC = ROOT / "public/data"
@@ -59,8 +60,22 @@ def check_sources(catalog, review):
             require(
                 date.fromisoformat(row["asOf"])
                 <= date.fromisoformat(row["issued"])
+                <= date.fromisoformat(row["retrieved"])
                 <= date.fromisoformat(catalog["checked"]),
                 "Invalid order of source dates",
+            )
+        else:
+            require(
+                not set(row).intersection(
+                    {"issued", "asOf", "retrieved", "bytes", "pages"}
+                ),
+                "Unverified metadata attached to a listing",
+            )
+        if "cityPublished" in row:
+            require(
+                date.fromisoformat(row["cityPublished"])
+                <= date.fromisoformat(catalog["checked"]),
+                "Unexpected index date",
             )
     doc = next((r for r in reports if r["number"] == review["report"]), None)
     require(
@@ -146,6 +161,11 @@ def verify(curves, review):
             f"Visual check failed: {fig} {label} {day} = {v}",
         )
     for fig, spec in review["figures"].items():
+        checks = [row for row in review["sampleChecks"] if row[0] == fig]
+        require(
+            len(checks) >= 2 and any(row[2] == spec["through"] for row in checks),
+            "Each panel needs multiple visual checks including its final date",
+        )
         entries = [c for (f, _), c in curves.items() if f == fig]
         require(max(max(c) for c in entries) == spec["through"], f"Wrong cutoff: {fig}")
         require(sum(map(len, entries)) == review["counts"][fig], "Wrong figure count")
@@ -334,6 +354,12 @@ def validate_artifacts(review, raw, catalog, *, release=True):
             "Unreviewed data or raw checksum drift",
         )
     doc = check_sources(catalog, review)
+    if release:
+        require(
+            doc["issued"] <= review["reviewDate"] <= catalog["checked"]
+            and review["notes"].strip(),
+            "Missing review evidence or inconsistent dates",
+        )
     curves = decode(raw, review)
     compared = verify(curves, review)
     require(
@@ -364,6 +390,13 @@ def main():
     results = validate_artifacts(
         review, raw.read_bytes(), read_json(args.sources), release=check
     )
+    if not check:
+        review_revisions(
+            read_json(PUBLIC / "observations.json"),
+            json.loads(results["observations.json"]),
+            review,
+            REVIEW,
+        )
     for filename, blob in results.items():
         if check:
             require(

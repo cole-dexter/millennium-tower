@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError
 
+from catalog import catalog
 from compare_reports import check_overlap
 from discover import (
     CATALOG,
@@ -16,6 +17,7 @@ from discover import (
     atomic,
     compare,
     discover,
+    encoded,
     parse_index,
     sha,
 )
@@ -28,6 +30,7 @@ from pipeline import (
     validate_artifacts,
     verify,
 )
+from reconcile import compare_archive, review_revisions
 
 FIXTURE = (Path(__file__).parent / "fixtures/index.html").read_bytes()
 SAMPLE_PDF = b"%PDF-1.7\nsynthetic fixture\n%%EOF"
@@ -144,6 +147,84 @@ class DiscoveryTests(unittest.TestCase):
             atomic(f, b"new")
             self.assertEqual(f.read_bytes(), b"new")
             self.assertEqual(list(f.parent.iterdir()), [f])
+
+    def test_same_id_repeated_and_more_than_four_are_rejected(self):
+        for numbers in [[2, 2], [1, 2, 3, 4, 5], [3]]:
+            reader = PublicReader(opener=Opener(b"", FIXTURE), pause=lambda _: None)
+            with (
+                tempfile.TemporaryDirectory() as folder,
+                self.assertRaises(ReviewRequired),
+            ):
+                discover(self.rows, reader, Path(folder), numbers, date(2026, 7, 29))
+
+    def test_historical_retrieval_is_not_redated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            index, prior = folder / "index", folder / "before"
+            index.write_bytes(FIXTURE)
+            row = self.rows[0]
+            row.update(sha256=sha(SAMPLE_PDF), retrieved="2026-07-01")
+            prior.write_bytes(encoded({"reports": self.rows}))
+            result = catalog(index, folder, "2026-08-01", prior)
+            self.assertEqual(result["reports"][0]["retrieved"], "2026-07-01")
+            self.assertNotIn("retrieved", result["reports"][1])
+            row["cityId"] += 1
+            prior.write_bytes(encoded({"reports": self.rows}))
+            with self.assertRaises(ReviewRequired):
+                catalog(index, folder, "2026-08-01", prior)
+
+
+class Revisions(unittest.TestCase):
+    def setUp(self):
+        original = read_json(ROOT / "public/data/observations.json")
+        self.before = {
+            "source": original["source"],
+            "unit": "in",
+            "series": [original["series"][0]],
+        }
+        self.after = copy.deepcopy(self.before)
+
+    def test_additive_update_preserves_prior_data(self):
+        self.after["series"][0]["rows"].append(["2026-07-21", 17.4, ""])
+        result = compare_archive(self.before, self.after)
+        self.assertEqual((result["added"], result["retained"]), (1, 352))
+        self.assertFalse(result["changedOrRemoved"])
+
+    def test_revision_requires_acknowledged_digest_and_reason(self):
+        rows = self.after["series"][0]["rows"]
+        rows[0][1] += 0.1
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with self.assertRaises(ReviewRequired):
+                review_revisions(self.before, self.after, {}, folder)
+            digest = read_json(folder / "changes.json")["changeSha256"]
+            review = {
+                "revision": {
+                    "changeSha256": digest,
+                    "reason": "Synthetic test of a reviewed amendment",
+                }
+            }
+            self.assertEqual(
+                len(
+                    review_revisions(self.before, self.after, review, folder)[
+                        "changedOrRemoved"
+                    ]
+                ),
+                1,
+            )
+            rows.pop()
+            with self.assertRaises(ReviewRequired):
+                review_revisions(self.before, self.after, review, folder)
+
+    def test_changed_definitions_and_flags_are_substantive(self):
+        self.after["series"][0]["baseline"] = "different"
+        self.after["series"][0]["rows"][0][-1] = "early-history"
+        result = compare_archive(self.before, self.after)
+        self.assertEqual(len(result["definitionChanges"]), 1)
+        self.assertEqual(len(result["changedOrRemoved"]), 1)
+        self.after["source"]["number"] -= 1
+        with self.assertRaises(ReviewRequired):
+            compare_archive(self.before, self.after)
 
 
 class Measurements(unittest.TestCase):
