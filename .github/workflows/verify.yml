@@ -1,0 +1,50 @@
+name: Verify tracker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate data, run tests, lint, type-check and build static assets
+        run: npm run check
+      - name: Detect revisions to previously published series
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          file=public/data/observations.json
+          if git cat-file -e "HEAD^1:$file" 2>/dev/null; then
+            mkdir -p .review
+            git show "HEAD^1:$file" > .review/base.json
+            python3 scripts/reconcile.py .review/base.json
+          fi
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+      - name: Install test browsers
+        run: ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Verify production behavior
+        run: npm run test:browser
+      - name: Package Cloudflare assets without deployment
+        run: npm run build:cloudflare

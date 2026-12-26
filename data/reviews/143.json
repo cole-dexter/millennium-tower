@@ -1,0 +1,39 @@
+{
+  "report": 143,
+  "sha256": "02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32",
+  "rawSha256": "9b70b02ee7f82031a01e740afa2e56271dcf9635957156063856780b7572926d",
+  "state": "reviewed",
+  "counts": {"02":10550,"03":5421,"05":3096,"06":2328},
+  "reviewDate": "2026-12-26",
+  "notes": "PDF points from the top left. Report 143 pages 7, 8, 10 and 11 visually checked against Poppler renders. Fig. 05 splits axes with a small x offset. No InSAR path is keyed in its legend. Page 9 caption and p. 3 give July 20 while p. 1 gives April 20 for contours. Only plan locations are used. Figures 02 and 03 use repeated colors, mapped by the ordered legend, verified stroke sequence and paired baseline checks.",
+  "figures": {
+    "02": {"page":7,"year":2006,"endYear":2028,"x0":87.9539,"width":648,"y0":52.0631,"ptPerIn":18,"error":0.05,"decimals":1,"title":"HISTORICAL SETTLEMENT MARKER DATA","through":"2026-07-20"},
+    "03": {"page":8,"year":2021,"endYear":2028,"x0":87.9539,"width":648,"y0":52.0631,"ptPerIn":132,"error":0.01,"decimals":2,"title":"SETTLEMENT MARKER DATA SINCE 05/10/2021 THROUGH 07/20/2026","through":"2026-07-20"},
+    "05": {"page":10,"year":2006,"endYear":2028,"x0":87.9539,"width":648,"y0":193.095,"ptPerIn":-9.0675,"north":{"x0":87.938,"y0":162.2231,"ptPerIn":-8.64},"error":0.1,"decimals":1,"title":"HISTORICAL LATERAL ROOF DEFLECTION DATA","through":"2026-07-21"},
+    "06": {"page":11,"year":2021,"endYear":2028,"x0":87.9539,"width":648,"y0":201.12,"ptPerIn":-26.4,"error":0.05,"decimals":1,"title":"LATERAL ROOF DEFLECTION DATA SINCE 05/10/2021 THROUGH 07/21/2026","through":"2026-07-21"}
+  },
+  "sampleChecks": [
+    ["02","SM-27","2006-09-20",0,0.1],
+    ["02","planar","2009-05-11",7.6,0.2],
+    ["02","planar","2026-07-20",17.4,0.15],
+    ["02","SM-27","2026-07-20",20.1,0.2],
+    ["03","planar","2021-05-10",0,0.01],
+    ["03","planar","2025-10-20",1.43,0.03],
+    ["03","planar","2026-07-20",1.46,0.02],
+    ["03","LE-01","2026-07-20",2.29,0.03],
+    ["03","SM-17","2026-07-20",0.67,0.03],
+    ["05","planar.north","2009-05-11",4.2,0.2],
+    ["05","prism.east","2016-12-15",-11.5,0.2],
+    ["05","prism.north","2016-12-15",6.4,0.2],
+    ["05","prism.east","2026-04-20",-26,0.2],
+    ["05","prism.east","2026-07-21",-26.3,0.2],
+    ["05","prism.north","2026-07-21",11,0.2],
+    ["05","planar.east","2026-07-20",-24.5,0.2],
+    ["05","planar.north","2026-07-20",11.2,0.2],
+    ["06","prism.east","2021-05-13",0,0.01],
+    ["06","planar.north","2021-05-10",0,0.01],
+    ["06","planar.east","2026-07-20",-7.4,0.1],
+    ["06","prism.east","2026-07-21",-8.3,0.1],
+    ["06","prism.north","2026-07-21",4,0.1]
+  ]
+}

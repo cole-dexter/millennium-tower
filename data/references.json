@@ -1,0 +1,69 @@
+[
+  {
+    "key": "study",
+    "name": "City review panel · Structural Safety Review of the Millennium Tower (2017)",
+    "url": "https://media.api.sf.gov/documents/301MissionSeismicSafetyStudyCommittee2017-08-24PublicNotice_U01CaEu.pdf#page=4",
+    "use": "Structural drawings summarized on PDF page 4 give 58 stories and 605 ft over a basement. Page 7 includes a historical comparison. No safety opinion is carried forward.",
+    "sha256": "924fd76be8986debef1ce41b7c906dbbe0f5a7b66308000fbab34541cb6e53ee"
+  },
+  {
+    "key": "sgh",
+    "name": "Simpson Gumpertz & Heger · Millennium Tower project account",
+    "url": "https://www.sgh.com/project-story/millennium-tower/",
+    "use": "Original precast foundation, final 18 new 500-ton piles, streets and ten-year monitoring requirement. Distinguish the earlier 52-pile design from the installed system."
+  },
+  {
+    "key": "dimensions",
+    "name": "STRUCTURE · Stabilizing San Francisco’s Leaning Tower",
+    "url": "https://www.structuremag.org/article/stabilizing-san-franciscos-leaning-tower/",
+    "use": "Approximate tower plan of 100 × 150 ft and 10 ft mat. The article describes an earlier retrofit design."
+  },
+  {
+    "key": "construction",
+    "name": "Engineering News-Record · 301 Mission Perimeter Pile Upgrade",
+    "url": "https://www.enr.com/articles/61679-project-of-the-year-finalist-norcal-best-specialty-construction-301-mission-perimeter-pile-upgrade",
+    "use": "Secondary construction account describes the planned 24 in piles drilled about 300 ft to rock. No exact as-built depth is inferred."
+  },
+  {
+    "key": "paper",
+    "name": "Stewart et al. (2023) · Foundation Settlement and Tilt of Millennium Tower in San Francisco, California",
+    "url": "https://doi.org/10.1061/JGGEFK.GTENG-10244",
+    "use": "Journal of Geotechnical and Geoenvironmental Engineering 149(6), 05023002. Bibliography verified with Crossref. The UC archive does not provide a downloadable paper or dataset."
+  },
+  {
+    "key": "discussion-lu",
+    "name": "Ye Lu (2024) · Discussion of the foundation settlement and tilt case history",
+    "url": "https://doi.org/10.1061/JGGEFK.GTENG-12078",
+    "use": "Journal of Geotechnical and Geoenvironmental Engineering 150(10), 07024014. Bibliographic context only."
+  },
+  {
+    "key": "discussion-tan",
+    "name": "Yong Tan (2024) · Discussion of the foundation settlement and tilt case history",
+    "url": "https://doi.org/10.1061/JGGEFK.GTENG-12088",
+    "use": "Journal of Geotechnical and Geoenvironmental Engineering 150(10), 07024015. Bibliographic context only."
+  },
+  {
+    "key": "closure",
+    "name": "Stewart et al. (2024) · Closure to “Foundation Settlement and Tilt of Millennium Tower in San Francisco, California”",
+    "url": "https://doi.org/10.1061/JGGEFK.GTENG-12839",
+    "use": "Journal of Geotechnical and Geoenvironmental Engineering 150(10), 07024016. Bibliography verified with Crossref."
+  },
+  {
+    "key": "archive",
+    "name": "University of California · eScholarship record",
+    "url": "https://escholarship.org/uc/item/45x3x28x",
+    "use": "Publication record for the scientific case history."
+  },
+  {
+    "key": "otago",
+    "name": "University of Otago · Jonathan Stewart seminar abstract",
+    "url": "https://www.otago.ac.nz/news/events/foundation-settlement-and-tilt-of-the-millennium-tower-in-san-francisco%2C-california",
+    "use": "Historic monitoring context, including settlement from 2006 and inferred lateral deflection from 2009."
+  },
+  {
+    "key": "esa",
+    "name": "European Space Agency · Millennium Tower sinking (2016)",
+    "url": "https://www.esa.int/media/millennium-tower-sinking",
+    "use": "Sentinel-1 observations from 2015–16 measure radar line-of-sight motion. Kept outside the vertical and project-axis series."
+  }
+]

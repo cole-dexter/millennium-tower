@@ -1,0 +1,2 @@
+# Optional offline PDF extraction and independent rendering checks only
+pymupdf==1.28.2

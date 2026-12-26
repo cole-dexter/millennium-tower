@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.cache/
+.review/
+*.pdf
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+.env*
+.dev.vars*
+.cloudflare/
+.wrangler/
