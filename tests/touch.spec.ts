@@ -44,3 +44,27 @@ test('mobile reading and navigation pass automated accessibility checks', async 
     })),
   ).toEqual([])
 })
+
+test('phone inspectors and the active study layer pass automated accessibility checks', async ({
+  page,
+}) => {
+  await open(page)
+  const audit = async () => {
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+    expect(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([])
+  }
+  await page.getByTestId('report-banner').tap()
+  await audit()
+  await button(page, 'Close dialog').tap()
+  await page.locator('.angle-control').tap()
+  await audit()
+  await button(page, 'Study').tap()
+  await page.locator('.study-rows summary').tap()
+  await expect(page.getByRole('dialog').getByRole('table')).toBeVisible()
+  await audit()
+  await button(page, 'View on tower').tap()
+  await expect(page.getByTestId('study-vector')).toHaveCount(1)
+  await audit()
+})

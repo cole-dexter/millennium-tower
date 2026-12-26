@@ -5,7 +5,7 @@ import copy
 from pathlib import Path
 
 from discover import CATALOG, REVIEW, ROOT, atomic, encoded
-from extract import extract, require
+from extract import accepted_report, extract, require
 from pipeline import REVIEW_FILE, decode, read_json
 
 # Figure 03 and 06 caption dates checked independently of the chart coordinates.
@@ -66,7 +66,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument(
-        "--current", type=Path, default=ROOT / "data/raw/143-vertices.csv"
+        "--current",
+        type=Path,
+        default=ROOT / f"data/raw/{accepted_report()}-vertices.csv",
     )
     args = parser.parse_args()
     results = compare_folder(args.folder, args.current)

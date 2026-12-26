@@ -1,0 +1,64 @@
+{
+  "captured": "2026-12-26",
+  "node": "v24.22.3",
+  "platform": "linux x64",
+  "chromium": "161.0.8219.4",
+  "viewport": {
+    "width": 1440,
+    "height": 920
+  },
+  "dpr": 1,
+  "graphics": "SwiftShader",
+  "cache": "new browser context for each sample, one Chromium process",
+  "server": "Vite production preview on loopback",
+  "median": {
+    "readingMs": 212,
+    "modelMs": 627,
+    "firstContentfulPaintMs": 64,
+    "requestCount": 9,
+    "transferBytes": 386143,
+    "decodedBytes": 1468295
+  },
+  "samples": [
+    {
+      "readingMs": 212,
+      "modelMs": 917,
+      "firstContentfulPaintMs": 104,
+      "requestCount": 9,
+      "transferBytes": 386143,
+      "decodedBytes": 1468295
+    },
+    {
+      "readingMs": 169,
+      "modelMs": 560,
+      "firstContentfulPaintMs": 44,
+      "requestCount": 9,
+      "transferBytes": 386143,
+      "decodedBytes": 1468295
+    },
+    {
+      "readingMs": 172,
+      "modelMs": 471,
+      "firstContentfulPaintMs": 72,
+      "requestCount": 9,
+      "transferBytes": 386143,
+      "decodedBytes": 1468295
+    },
+    {
+      "readingMs": 227,
+      "modelMs": 693,
+      "firstContentfulPaintMs": 64,
+      "requestCount": 9,
+      "transferBytes": 386143,
+      "decodedBytes": 1468295
+    },
+    {
+      "readingMs": 264,
+      "modelMs": 627,
+      "firstContentfulPaintMs": 64,
+      "requestCount": 9,
+      "transferBytes": 386143,
+      "decodedBytes": 1468295
+    }
+  ]
+}

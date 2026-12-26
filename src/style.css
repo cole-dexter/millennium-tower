@@ -2124,17 +2124,6 @@ td summary {
   .chart-header {
     font-size: 11px;
   }
-  .dialog-shell nav {
-    gap: clamp(9px, 3vw, 14px);
-    font-size: 11.5px;
-  }
-  .dialog-shell nav button:nth-child(2) {
-    font-size: 0;
-  }
-  .dialog-shell nav button:nth-child(2):after {
-    content: 'Table';
-    font-size: 11.5px;
-  }
 }
 @media (max-width: 400px) {
   .utilities {
@@ -2279,10 +2268,6 @@ td summary {
   .dialog-shell {
     --pad: 12px;
   }
-  .dialog-shell nav {
-    font-size: 10.5px;
-    gap: 9px;
-  }
   .dialog-content .downloads a {
     padding: 7px;
     font-size: 11px;
@@ -2295,6 +2280,22 @@ td summary {
   }
   .summary-row strong {
     font-size: 13px;
+  }
+}
+@media (max-width: 580px) {
+  .dialog-shell nav {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-inline: 10px;
+    font-size: 12px;
+    gap: 0;
+  }
+  .dialog-shell nav button {
+    grid-column: span 3;
+    padding-block: 9px;
+  }
+  .dialog-shell nav button:nth-child(n + 5) {
+    grid-column: span 4;
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {

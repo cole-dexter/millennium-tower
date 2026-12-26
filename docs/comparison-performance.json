@@ -1,0 +1,181 @@
+{
+  "captured": "2026-12-26",
+  "node": "v24.22.3",
+  "platform": "linux x64",
+  "chromium": "161.0.8219.4",
+  "viewport": {
+    "width": 1440,
+    "height": 920
+  },
+  "dpr": 1,
+  "graphics": "SwiftShader",
+  "cache": "new browser context for each sample, one Chromium process",
+  "server": "Vite production preview on loopback",
+  "median": {
+    "readingMs": 174,
+    "modelMs": 579,
+    "firstContentfulPaintMs": 48,
+    "requestCount": 9,
+    "transferBytes": 386140,
+    "decodedBytes": 1468289
+  },
+  "samples": [
+    {
+      "readingMs": 170,
+      "modelMs": 647,
+      "firstContentfulPaintMs": 52,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 263,
+      "modelMs": 746,
+      "firstContentfulPaintMs": 52,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 149,
+      "modelMs": 436,
+      "firstContentfulPaintMs": 52,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 167,
+      "modelMs": 579,
+      "firstContentfulPaintMs": 44,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 210,
+      "modelMs": 813,
+      "firstContentfulPaintMs": 48,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 199,
+      "modelMs": 530,
+      "firstContentfulPaintMs": 40,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 157,
+      "modelMs": 463,
+      "firstContentfulPaintMs": 48,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 174,
+      "modelMs": 598,
+      "firstContentfulPaintMs": 44,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    },
+    {
+      "readingMs": 183,
+      "modelMs": 485,
+      "firstContentfulPaintMs": 44,
+      "requestCount": 9,
+      "transferBytes": 386140,
+      "decodedBytes": 1468289
+    }
+  ],
+  "baseline": {
+    "order": "baseline first on pairs 1, 3, 5, 7, 9",
+    "median": {
+      "readingMs": 163,
+      "modelMs": 545,
+      "firstContentfulPaintMs": 48,
+      "requestCount": 9,
+      "transferBytes": 375951,
+      "decodedBytes": 1436143
+    },
+    "samples": [
+      {
+        "readingMs": 338,
+        "modelMs": 2150,
+        "firstContentfulPaintMs": 152,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 168,
+        "modelMs": 663,
+        "firstContentfulPaintMs": 68,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 184,
+        "modelMs": 629,
+        "firstContentfulPaintMs": 60,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 180,
+        "modelMs": 649,
+        "firstContentfulPaintMs": 36,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 160,
+        "modelMs": 498,
+        "firstContentfulPaintMs": 36,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 151,
+        "modelMs": 424,
+        "firstContentfulPaintMs": 44,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 163,
+        "modelMs": 491,
+        "firstContentfulPaintMs": 52,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 160,
+        "modelMs": 545,
+        "firstContentfulPaintMs": 48,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      },
+      {
+        "readingMs": 158,
+        "modelMs": 527,
+        "firstContentfulPaintMs": 40,
+        "requestCount": 9,
+        "transferBytes": 375951,
+        "decodedBytes": 1436143
+      }
+    ]
+  }
+}

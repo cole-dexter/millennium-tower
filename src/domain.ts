@@ -88,6 +88,14 @@ export const SCALES = [1, 10, 25, 50] as const
 export const VERTICAL = [1, 10, 25, 50, 100] as const
 export const VIEWS = ['orbit', 'ew', 'ns', 'plan'] as const
 export const primaryId = 'roof.prism.history'
+export const studyTargets = {
+  // The planar timeline spans the satellite period. The two methods stay separate.
+  satellite: 'roof.planar.history',
+  prism: primaryId,
+  planar: 'roof.planar.history',
+  settlement: 'settlement.planar.history',
+} as const
+export type StudyKey = keyof typeof studyTargets
 
 export const first = (s: Series) => s.points[0].day
 export const last = (s: Series) => s.points[s.points.length - 1].day
@@ -308,6 +316,7 @@ export interface Settings {
   illustrate: boolean
   referenceOnly: boolean
   cutaway: boolean
+  study?: StudyKey
 }
 export function loadSettings(data: Archive, query: string): Settings {
   const q = new URLSearchParams(query)
@@ -318,6 +327,9 @@ export function loadSettings(data: Archive, query: string): Settings {
   const scale = Number(q.get('scale')),
     vertical = Number(q.get('vertical'))
   const view = VIEWS.find((v) => v === q.get('view')) ?? 'orbit'
+  const study = (Object.keys(studyTargets) as StudyKey[]).find(
+    (k) => k === q.get('study') && s.id === studyTargets[k],
+  )
   return {
     id: s.id,
     day: clamp(day, first(s), last(s)),
@@ -325,9 +337,10 @@ export function loadSettings(data: Archive, query: string): Settings {
     unit: q.get('unit') === 'cm' ? 'cm' : 'in',
     roofScale: SCALES.find((n) => n === scale) ?? 50,
     settlementScale: VERTICAL.find((n) => n === vertical) ?? 25,
-    illustrate: q.get('between') === '1',
+    illustrate: !study && q.get('between') === '1',
     referenceOnly: q.get('reference') === '1',
     cutaway: q.get('cutaway') !== '0',
+    study,
   }
 }
 export function linkTo(settings: Settings) {
@@ -341,6 +354,7 @@ export function linkTo(settings: Settings) {
   if (illustrate) q.set('between', '1')
   if (referenceOnly) q.set('reference', '1')
   if (!cutaway) q.set('cutaway', '0')
+  if (settings.study && studyTargets[settings.study] === id) q.set('study', settings.study)
   return '?' + q
 }
 export function moveSeries(old: Series, target: Series, settings: Settings): Settings {

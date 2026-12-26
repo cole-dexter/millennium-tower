@@ -4,6 +4,7 @@ import { parseArchive } from './domain'
 import type { Archive } from './domain'
 import App from './App'
 import './style.css'
+import './comparisons.css'
 
 function Loader() {
   const [archive, setArchive] = useState<Archive | null>(null)

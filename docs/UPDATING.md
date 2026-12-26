@@ -44,20 +44,27 @@ The media object store served the explicit public document URLs but returned an 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
-python3 scripts/discover.py --report 143
+python3 scripts/discover.py --report 142 --report 143
 ```
 
 Continue only if the source and file match the reviewed version. The current release can be reconstructed as follows.
 
 ```sh
+prior=b46ff4f0d518f95a6dea86122e782a3774a4a7d29c50b81cbfdc0b4d9aba34c8
+.venv/bin/python scripts/extract.py ".review/$prior.pdf" --review data/reviews/142.json
+python3 scripts/pipeline.py snapshot --review data/reviews/142.json
 hash=02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32
 .venv/bin/python scripts/extract.py ".review/$hash.pdf" --review data/reviews/143.json
 cmp .review/143-vertices.csv data/raw/143-vertices.csv
+python3 scripts/pipeline.py snapshot
 python3 scripts/pipeline.py stage
+cmp .review/accepted.json data/accepted.json
 cmp .review/observations.csv public/data/observations.csv
 cmp .review/observations.json public/data/observations.json
 python3 scripts/pipeline.py check
 ```
+
+The snapshot command independently computes the four endpoints and per-series history digests from each PDF's vertex file. For approved reviews it verifies both the raw CSV and snapshot checksums. It writes `.review/<number>-snapshot.json` only and can be used to check an earlier release without a rollback. The standard offline check rebuilds the current record, authenticates the previous record against the reviewed digests, then compares all earlier series histories through their old endpoints. The two accepted snapshots are stored in [data/accepted.json](../data/accepted.json).
 
 The approved file’s embedded drawing paths support vector extraction. The script checks the file hash before opening it, then checks the memo, page geometry, axis labels, grid coordinates, legend, stroke order, path counts and ordered line continuity. If a later PDF is rasterized, changes its legend, omits an older marker or uses a new scale, stop automatic extraction. Develop a separate reviewed calibration and add supporting tests. Never fill unknown values by carrying a point forward.
 
@@ -84,14 +91,19 @@ pdftoppm -f 18 -l 18 -scale-to 1750 -png ".review/$hash.pdf" .review/chart
 
 Check start and end ticks, positive directions, units, split-axis scales, dates printed in captions, marker IDs, legend order, repeated stroke colors, gaps and projection rays. Look for revised baselines, missing endpoints, prism replacements, relocation corrections and logger outages. Mark uncertain segments explicitly. Confirm any geographic rotation or vertical lever arm independently before changing the displacement-only model.
 
-4. **Prepare a candidate calibration.** Copy the [review template](../data/reviews/143.json) to `.review/review.json`. Set `state` to `candidate`. Replace the ID, PDF checksum, page numbers, titles, actual axes, last plotted dates, counts, visual samples, allowances and notes. Record multiple independent approximate readings per panel, including its end date. Use the original graphic at review scale. Never use computed values as the visual targets. Update the extractor for a materially changed layout and cover it with a fixture before relying on it.
+4. **Prepare a candidate calibration.** Copy the [review template](../data/reviews/143.json) to `.review/review.json`. Set `state` to `candidate`. Remove the old `rawSha256`, `snapshotSha256`, review date and any prior correction approvals. Replace the ID, PDF checksum, page numbers, titles, actual axes, last plotted dates, counts, visual samples, allowances and notes. Record multiple independent approximate readings per panel, including its end date. Use the original graphic at review scale. Never use computed values as the visual targets. Update the extractor for a materially changed layout and cover it with a fixture before relying on it.
 
 ```sh
 .venv/bin/python scripts/extract.py ".review/$hash.pdf" --review .review/review.json
+python3 scripts/pipeline.py snapshot --review .review/review.json --sources .review/sources.json
 python3 scripts/pipeline.py stage --review .review/review.json --sources .review/sources.json
 ```
 
 5. **Reconcile.** Staging checks count, chronology, series identity, sample tolerances, endpoint dates, baseline agreement, missing components and unit conventions. It then compares normalized rows against the release. `.review/changes.json` distinguishes additions, retained readings, edits, removals and changes of definition. A conflict blocks staging. Investigate each conflict against both versions. For a verified correction only, the review record may contain a `revision` object with the exact `changeSha256` and a written `reason` tied to the source. Rerun staging. A further edit invalidates that acknowledgment. An unresolved conflict stays unpublished.
+
+**Compare consecutive acceptances.** Staging writes a proposed `.review/accepted.json`. A new report number advances the previous snapshot to the last accepted current snapshot. The script never constructs an earlier release by slicing the latest chart. The only use of a common date cutoff is to detect changes to previously accepted days, values or flags. A revised history stays identified under `revised` and the UI withholds that difference even after correction review. A same-number correction preserves the old interval and requires `replacesSnapshot` (the exact previous `snapshotSha256` for that number) plus a nonempty `correctionReason`. This is in addition to any row-level revision review. A rollback, changed source order or identical release pair cannot be staged.
+
+Check the historical prism and planar components separately, along with both average settlement datums. Verify all four endpoint dates and figure links against the new PDF. Do not publish a missing method under a fallback identity. The UI withholds a delta if a component is absent, flagged, from an incompatible reference or carried over on the same day. A newly listed but unaccepted PDF does not advance the pair. If a revised source cannot be resolved, keep the reviewed release and record the pending source review.
 
 An optional historical overlap audit uses separately retrieved numbered files `137.pdf` through `142.pdf` in a local directory. The comparison script checks their specific captions and known checksums. Preserve prior files locally and review its frozen assumptions before extending to a differently laid out report.
 
@@ -101,7 +113,9 @@ An optional historical overlap audit uses separately retrieved numbered files `1
 
 6. **Review the release as one change.** Inspect the staged JSON, CSV, comparison and visual samples. Confirm the date ranges, latest per-method observations, labels, quality notes, stale notice, source links and hashes. Update marker positions, flags, milestone facts and fixtures where the sources warrant it. Preserve earlier provenance. For a same-number revision, keep the prior version identifiable in Git history.
 
-After review, set `state` to `reviewed` and record the actual `reviewDate`, notes and raw CSV SHA-256. Add the raw vertex file under `data/raw/` and the review record under `data/reviews/`. Install the three staged release files together under `public/data/`. For a new number update the default review paths in the extraction and pipeline scripts and the comparison script’s default raw path. Refresh the evidence, release-specific tests and documentation. Check optional manifest-only updates against the unchanged observation source.
+After review, set `state` to `reviewed` and record the actual `reviewDate`, notes, `rawSha256` and `snapshotSha256`. The last value is printed by `snapshot` and must match the SHA-256 of the independently reviewed snapshot file. Run both commands again with the reviewed settings. Add the raw vertex file under `data/raw/` and the review record under `data/reviews/`. Install the staged `accepted.json` under `data/` and all three staged release files under `public/data/` together. The default calibration and raw paths follow the accepted current number. Keep earlier review records.
+
+Refresh the evidence, release-specific test expectations and documentation. Check optional manifest-only updates against the unchanged observation source. Keep the [Stewart overlap counts](STUDY.md#independent-cross-check-against-report-143) pinned to their comparison edition. Changing that edition requires a separate workbook cross-check. No scheduled process downloads the workbook.
 
 ```sh
 npm run check

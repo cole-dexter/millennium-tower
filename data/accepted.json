@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "unit": "in",
+  "axes": "project east, project north, down",
+  "previous": {
+    "source": {
+      "number": 142,
+      "url": "https://media.api.sf.gov/documents/4.29.2026_Monitoring_Report_142.pdf",
+      "issued": "2026-04-29",
+      "asOf": "2026-04-20",
+      "sha256": "b46ff4f0d518f95a6dea86122e782a3774a4a7d29c50b81cbfdc0b4d9aba34c8"
+    },
+    "rawSha256": "7d2299c451644d319cfd300d8a9321da250c4a956c2cd2b8d25f92f3b7b03ed6",
+    "series": [
+      {
+        "id": "roof.prism.history",
+        "method": "prism",
+        "baseline": "plumb reference",
+        "columns": [
+          "east",
+          "north"
+        ],
+        "figure": "05",
+        "page": 10,
+        "error": 0.1,
+        "decimals": 1,
+        "day": "2026-04-20",
+        "values": [
+          -26.0,
+          11.1
+        ],
+        "flag": "",
+        "historySha256": "665a052ff52f514bf7fc8334fcd57826c0f8356a59da034ed99f573b864be6f9"
+      },
+      {
+        "id": "roof.planar.history",
+        "method": "planar",
+        "baseline": "plumb reference",
+        "columns": [
+          "east",
+          "north"
+        ],
+        "figure": "05",
+        "page": 10,
+        "error": 0.1,
+        "decimals": 1,
+        "day": "2026-04-20",
+        "values": [
+          -24.5,
+          10.9
+        ],
+        "flag": "",
+        "historySha256": "2483860cd3490d19d44fe4f636522de65bae7954007257315d0c94eca4d38529"
+      },
+      {
+        "id": "settlement.planar.retrofit",
+        "method": "planar",
+        "baseline": "2021-05-10",
+        "columns": [
+          "down"
+        ],
+        "figure": "03",
+        "page": 8,
+        "error": 0.01,
+        "decimals": 2,
+        "day": "2026-04-20",
+        "values": [
+          1.41
+        ],
+        "flag": "",
+        "historySha256": "ffe5d17da55149d839ac236b21fa9034206b9b5c554eeca28eb280808f25e559"
+      },
+      {
+        "id": "settlement.planar.history",
+        "method": "planar",
+        "baseline": "historical datum of Figure 02",
+        "columns": [
+          "down"
+        ],
+        "figure": "02",
+        "page": 7,
+        "error": 0.05,
+        "decimals": 1,
+        "day": "2026-04-20",
+        "values": [
+          17.4
+        ],
+        "flag": "",
+        "historySha256": "ec1347c38cfb0fe4d0b86901d8773743ecc00c43f5dc9dc9bb4b4c7f39713b12"
+      }
+    ]
+  },
+  "current": {
+    "source": {
+      "number": 143,
+      "url": "https://media.api.sf.gov/documents/07.27.2026_Monitoring_Report_143.pdf",
+      "issued": "2026-07-27",
+      "asOf": "2026-07-23",
+      "sha256": "02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32"
+    },
+    "rawSha256": "9b70b02ee7f82031a01e740afa2e56271dcf9635957156063856780b7572926d",
+    "series": [
+      {
+        "id": "roof.prism.history",
+        "method": "prism",
+        "baseline": "plumb reference",
+        "columns": [
+          "east",
+          "north"
+        ],
+        "figure": "05",
+        "page": 10,
+        "error": 0.1,
+        "decimals": 1,
+        "day": "2026-07-21",
+        "values": [
+          -26.3,
+          11.0
+        ],
+        "flag": "",
+        "historySha256": "c97dddc4cd3d881576f3a90d72be7810c6dab82a0995b60223d2f9b7fd4e2cb3"
+      },
+      {
+        "id": "roof.planar.history",
+        "method": "planar",
+        "baseline": "plumb reference",
+        "columns": [
+          "east",
+          "north"
+        ],
+        "figure": "05",
+        "page": 10,
+        "error": 0.1,
+        "decimals": 1,
+        "day": "2026-07-20",
+        "values": [
+          -24.5,
+          11.2
+        ],
+        "flag": "",
+        "historySha256": "75a1f6f2fe8d269ca0c5c5501f6214c2bb385dc6c6fdaf65b8f81c11065053c9"
+      },
+      {
+        "id": "settlement.planar.retrofit",
+        "method": "planar",
+        "baseline": "2021-05-10",
+        "columns": [
+          "down"
+        ],
+        "figure": "03",
+        "page": 8,
+        "error": 0.01,
+        "decimals": 2,
+        "day": "2026-07-20",
+        "values": [
+          1.46
+        ],
+        "flag": "",
+        "historySha256": "7113f33327b8248f57cb959d2da5ab4257c9c496854de22f5ca8fc1823242db0"
+      },
+      {
+        "id": "settlement.planar.history",
+        "method": "planar",
+        "baseline": "historical datum of Figure 02",
+        "columns": [
+          "down"
+        ],
+        "figure": "02",
+        "page": 7,
+        "error": 0.05,
+        "decimals": 1,
+        "day": "2026-07-20",
+        "values": [
+          17.4
+        ],
+        "flag": "",
+        "historySha256": "ee53d8d1293b51d40e344c06307fd80394106fde9716248702ff051c3740ecb5"
+      }
+    ]
+  },
+  "revised": []
+}

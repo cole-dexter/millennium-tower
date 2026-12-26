@@ -21,18 +21,28 @@ from discover import (
     SUPP,
     ReviewRequired,
     atomic,
+    encoded,
     sha,
 )
-from extract import HEADER, MARKERS, require
+from extract import HEADER, MARKERS, accepted_report, require
 from reconcile import review_revisions
+from snapshots import endpoints, pair, rotate, verify_snapshot
 
-REVIEW_FILE = ROOT / "data/reviews/143.json"
+ACCEPTED = ROOT / "data/accepted.json"
 PUBLIC = ROOT / "public/data"
 SHA = re.compile(r"[a-f0-9]{64}")
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def review_path(number):
+    require(type(number) is int and number > 0, "Invalid accepted report")
+    return ROOT / f"data/reviews/{number}.json"
+
+
+REVIEW_FILE = review_path(accepted_report())
 
 
 def check_sources(catalog, review):
@@ -380,23 +390,47 @@ def validate_artifacts(review, raw, catalog, *, release=True):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["check", "stage"])
+    p.add_argument("action", choices=["check", "stage", "snapshot"])
     p.add_argument("--review", type=Path, default=REVIEW_FILE)
     p.add_argument("--sources", type=Path, default=CATALOG)
     args = p.parse_args()
     check = args.action == "check"
     review = read_json(args.review)
     raw = (ROOT / "data/raw" if check else REVIEW) / f"{review['report']}-vertices.csv"
-    results = validate_artifacts(
-        review, raw.read_bytes(), read_json(args.sources), release=check
-    )
+    blob = raw.read_bytes()
+    catalog = read_json(args.sources)
+    approved = check or review["state"] == "reviewed"
+    results = validate_artifacts(review, blob, catalog, release=approved)
+    archive = json.loads(results["observations.json"])
+    snapshot = endpoints(archive, sha(blob))
+    print("Endpoint snapshot SHA-256:", sha(encoded(snapshot)))
+    if approved:
+        verify_snapshot(
+            snapshot, check_sources(catalog, review), review, catalog["checked"]
+        )
+    if args.action == "snapshot":
+        atomic(REVIEW / f"{review['report']}-snapshot.json", encoded(snapshot))
+        return
+    released = read_json(ACCEPTED)
+    if check:
+        previous = released["previous"]
+        old_review = read_json(review_path(previous["source"]["number"]))
+        verify_snapshot(
+            previous, check_sources(catalog, old_review), old_review, catalog["checked"]
+        )
+        require(
+            released == pair(previous, snapshot, archive),
+            "Accepted pair or history revisions differ from release",
+        )
     if not check:
         review_revisions(
             read_json(PUBLIC / "observations.json"),
-            json.loads(results["observations.json"]),
+            archive,
             review,
             REVIEW,
         )
+        candidate = rotate(released, snapshot, archive, review)
+        atomic(REVIEW / "accepted.json", encoded(candidate))
     for filename, blob in results.items():
         if check:
             require(

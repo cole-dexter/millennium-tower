@@ -19,11 +19,19 @@ The [San Francisco DBI collection](https://www.sf.gov/resource--2022--monitoring
 | Planar roof change from May 10, 2021 | July 20, 2026 | 7.4 in west, 3.7 in north | [Fig. 06](https://media.api.sf.gov/documents/07.27.2026_Monitoring_Report_143.pdf#page=11) |
 | Planar average change from May 10, 2021 | July 20, 2026 | 1.46 in down | [Fig. 03](https://media.api.sf.gov/documents/07.27.2026_Monitoring_Report_143.pdf#page=8) |
 
-Directions follow the **project grid**. All plotted values are approximate PDF chart readings. No independent survey height was confirmed for an angle calculation. The app displays signed displacement components and never combines measurements across dates, methods or reference states.
+Directions follow the **project grid**. The official series are approximate chart readings. The app keeps signed components separate across methods, dates and reference states. The [angle guide](docs/screenshots/angle.jpg) uses Stewart et al.’s historical 185.0 m mat-to-prism height. The July 21 prism offset would correspond to about **0.224°** over that distance. Current target and datum continuity are unverified, so this geometric equivalent cannot establish actual lean.
 
 The archive includes **21,395 component readings** in 67 series across 1,306 distinct plotted days. An early path starts September 20, 2006, with a location caveat. The planar series start May 11, 2009 and the prisms start December 15, 2016. The [source manifest](public/data/sources.json) distinguishes 143 numbered reports, 58 supplemental links and 13 numbered PDFs actually retrieved and hashed. The latest cumulative charts supply the observations.
 
 [Observation CSV](public/data/observations.csv) · [Compact JSON](public/data/observations.json) · [Raw vertices](data/raw/143-vertices.csv) · [Data definitions and evidence](docs/DATA.md)
+
+## Compare reports and the original study
+
+**What changed since the last report?** compares the [accepted snapshots](data/accepted.json) of [Report 142](https://media.api.sf.gov/documents/4.29.2026_Monitoring_Report_142.pdf#page=10) and [Report 143](https://media.api.sf.gov/documents/07.27.2026_Monitoring_Report_143.pdf#page=10). From April 20 to July 21 the prism pair shows about 0.3 in west. The planar roof series shows about 0.3 in north through July 20. The May 10, 2021–relative average shows about 0.05 in down through July 20. Both historical averages round to 17.4 in on the coarser chart. Open the [breakdown](docs/screenshots/changes.jpg) for signs, chart allowances, figures and date links.
+
+**Compare study** opens the [Stewart et al. case history](https://doi.org/10.1061/JGGEFK.GTENG-10244) for 2006–2020. The public layer has five factual checkpoints, including the March 1, 2017 satellite pair, and a comparison of the overlapping series. The [planar review](docs/screenshots/planar-review.jpg) preserves 77 differing components. Full dated series and individual study marks require the unmodified ASCE supplement opened locally. Redistribution rights for the full workbook are unconfirmed. See [coverage, source checks and local import](docs/STUDY.md) for the exact limitations.
+
+[Original study](docs/screenshots/study.jpg) · [Satellite on the tower](docs/screenshots/comparison.jpg) · [Phone comparison](docs/screenshots/phone-comparison.jpg)
 
 ## Explore the model
 
@@ -44,7 +52,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open the local address printed by Vite. Try `/?series=roof.prism.history&date=2023-01-23&view=plan&scale=25` or `/?series=settlement.LE-01.retrofit&view=plan&unit=cm`.
+Open the local address printed by Vite. For the study overlay, use `/?series=roof.planar.history&date=2017-03-01&study=satellite`. Other examples include `/?series=roof.prism.history&date=2023-01-23&view=plan&scale=25` or `/?series=settlement.LE-01.retrofit&view=plan&unit=cm`.
 
 ## Verify and package
 
@@ -58,7 +66,7 @@ npm run build:cloudflare
 
 `npm run check` reproduces the release data offline, runs the Python and TypeScript tests, lints, type-checks and builds `dist/`. To serve the production build locally, run `npm run preview`. Browser tests use their own loopback server. See [verification and performance](docs/VERIFICATION.md) for the measured results.
 
-The default bundle serves from the root of a static host. `npm run build:cloudflare` packages a Workers assets-only project using [Cloudflare's typed configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/) and the Vite plugin. The output is under `.cloudflare/output/v1/`. There are no routes, account bindings, secrets, runtime workers or deploy steps. Hosts other than Cloudflare should apply the policy in [public/_headers](public/_headers).
+The default bundle serves from the root of a static host. `npm run build:cloudflare` packages a Workers assets-only project using [Cloudflare's typed configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/) and the Vite plugin. The output is under `.cloudflare/output/v1/`. The existing hostname is `millennium.co-dex.io`. This packaging step does not change DNS or deploy the site. Hosts other than Cloudflare should apply the policy in [public/_headers](public/_headers).
 
 ## Keep it current
 
