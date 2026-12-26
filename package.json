@@ -1,0 +1,52 @@
+{
+  "name": "millennium-tower-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An independent, source-linked visual history of Millennium Tower's roof deflection and foundation settlement.",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts/*.mjs *.ts --max-warnings 0",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "data:check": "python3 scripts/pipeline.py check",
+    "data:test": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+    "check": "npm run data:check && npm run data:test && npm run lint && npm test && npm run build",
+    "build:cloudflare": "tsc --noEmit && vite build --mode cloudflare",
+    "inspect:build": "node scripts/inspect-build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "cf": "1.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
