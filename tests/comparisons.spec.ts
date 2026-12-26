@@ -291,3 +291,39 @@ test('comparison, angle and study inspectors meet automated WCAG checks', async 
     await close(page).click()
   }
 })
+
+test('a pending listing is visible without advancing accepted endpoints or the latest dashboard', async ({
+  page,
+}) => {
+  // Simulate a catalog-only update, with no new measurements or PDF metadata.
+  for (const asset of ['sources', 'observations']) {
+    await page.route('**/data/' + asset + '.json', async (route) => {
+      const response = await route.fetch()
+      const json = await response.json()
+      if (asset === 'sources') {
+        json.reports.unshift({
+          number: 144,
+          cityId: 9999999,
+          url: 'https://media.api.sf.gov/documents/test-fixture.pdf',
+          supplements: [],
+        })
+      } else {
+        json.latestListed = 144
+      }
+      await route.fulfill({ response, json })
+    })
+  }
+  await open(page, '/?date=2025-01-24')
+  await expect(badge(page)).toContainText('Review pending')
+  await expect(badge(page)).toContainText('Reports 142 → 143')
+  await expect(badge(page)).toContainText('0.05 in down')
+  await badge(page).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('A newer listing awaits review')
+  await dialog.locator('nav').getByRole('button', { name: 'Latest' }).click()
+  await expect(dialog).toContainText('Jul 21, 2026')
+  await expect(dialog).toContainText('Jul 20, 2026')
+  await close(page).click()
+  await expect(cal(page)).toHaveValue('2025-01-24')
+  await expect(page.locator('.angle-control')).toHaveCount(0)
+})

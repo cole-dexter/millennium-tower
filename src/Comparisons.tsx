@@ -258,7 +258,7 @@ export function AnglePanel({ s, settings, data, sources }: PanelProps) {
       </div>
       <p className="micro">
         Both guides use the same vertical scale. The 1× offset can be less than one pixel. Markers are
-        enlarged for visibility. These are geometric guides, not a model of structural deformation.
+        enlarged for visibility. The guides show geometry only. They do not model structural deformation.
       </p>
       <h3>Why this is an equivalent angle</h3>
       <p>

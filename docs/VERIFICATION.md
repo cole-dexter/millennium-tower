@@ -6,12 +6,12 @@ The December 26, 2026 checks exercised the released charts, app and production a
 
 | Check | Observed result |
 | --- | --- |
-| Clean installation | A separate export of the proposed tree installed the locked dependencies with `npm ci --ignore-scripts --no-audit --no-fund`. The app ran without PDF files or a preexisting build. |
+| Clean installation | A separate export of the proposed tree installed all 227 locked packages with `npm ci --ignore-scripts --no-audit --no-fund`. The app ran without PDF files or a preexisting build. |
 | `npm run data:check` | 21,395 components, 7,749 raw baseline checks and 22 visual spot checks for 143. The normalized files, source manifest and accepted endpoints matched byte for byte. |
 | `npm run data:test` | 30 Python tests passed. Covers snapshots, correction approval, interval rotation, calibration, validation, access denial, bounds, retry timing, idempotency, gaps, duplicate entries, same-URL changes, stale retrieval dates and revision review. |
 | `npm test` | 44 Vitest tests passed across four files. Covers equivalent angles, report and study comparisons, file integrity, endpoints, missing axes, dates, baselines, conversions, chart scales, malformed input, deep links, geometry and projected positions. |
 | `npm run lint` and `npm run typecheck` | ESLint with zero warning allowance and strict TypeScript passed. Python checks passed with Ruff. |
-| `npm run test:browser` | 37 passed with two workers, zero skipped and zero retries. |
+| `npm run test:browser` | 39 passed with two workers, zero skipped and zero retries. |
 | `npm audit --audit-level=moderate` | Zero known vulnerabilities reported for the locked dependency tree on the check date. |
 | `npm run build` and `npm run build:cloudflare` | Both passed. The 22 files in `dist/` matched the packaged assets under `.cloudflare/output/v1/workers/default/assets/`. No deployment was performed. |
 
@@ -21,14 +21,14 @@ Tools used were Node.js 24.22.3, npm 11.19.1, Python 3.12.14, optional PyMuPDF 1
 
 | Playwright project | Checks | Scope |
 | --- | ---: | --- |
-| Desktop Chromium | 25 | Report links, stale and conflicting data, equivalent angle guides, study checks, ZIP and XLSX handling, GL rendering, 2D fallback, numerical scale ratios, source dates and units, comparison controls, archive filtering, pagination and downloads, playback, share and reload, keyboard, pointer, date cursor, errors, retry, accessibility and local requests |
+| Desktop Chromium | 26 | Report links, pending releases, stale and conflicting data, equivalent angle guides, study checks, ZIP and XLSX handling, GL rendering, 2D fallback, numerical scale ratios, source dates and units, comparison controls, archive filtering, pagination and downloads, playback, share and reload, keyboard, pointer, date cursor, errors, retry, accessibility and local requests |
 | iPhone-size WebKit | 4 | ZIP and XLSX fixture, touch comparison flows, reduced motion, archive, 390 × 844 and resizes at 320, 375 and 430 px widths |
 | iPad-size WebKit | 3 | Report, angle and study views, touch controls, reduced motion, archive, 820 × 1180, portrait and landscape resizes at 768, 1024 and 1180 px widths |
-| Phone Chromium | 5 | Report, angle and study views, touch and two-pointer pinch interactions, resizing at 360, 540, 900, 920 and 1280 px widths, accessibility and archive flow |
+| Phone Chromium | 6 | Report, angle and study views, touch and two-pointer pinch interactions, resizing at 360, 540, 900, 920 and 1280 px widths, accessibility and archive flow |
 
-The phone and tablet profiles use touch emulation, including device scale factor 2 in browser tests. Actual Apple devices and physical GPU performance were outside this environment. The responsive tests check the document and key UI regions for horizontal overflow. Axe checked WCAG 2.0 and 2.1 A/AA tags in desktop explorer, report comparison, angle, study, table, sources, marker plan and phone explorer states. No automated violations remained in these states. Automated checks cover a subset of accessibility needs.
+The phone and tablet profiles use touch emulation, including device scale factor 2 in browser tests. Actual Apple devices and physical GPU performance were outside this environment. The responsive tests check the document and key UI regions for horizontal overflow. Axe checked WCAG 2.0 and 2.1 A/AA tags in desktop explorer, report comparison, angle, study, table, sources, marker plan, phone explorer, all three new mobile dialogs and the active phone study overlay. No automated violations remained in these states. Automated checks cover a subset of accessibility needs.
 
-Projection tests compare the SVG annotation to an independent Three.js `OrthographicCamera` projection for four presets, five viewport sizes, three foundation or roof states and three zoom levels. Four world points per combination give 720 projected points. The fixture `east = −24 in, north = +12 in` maps to `x = −2 ft, z = −1 ft` at 1×. The browser separately verifies the 50×/1× horizontal ratio, the 100×/25× vertical ratio and calendar-coordinate alignment. No lever-arm or tilt-angle formula is used.
+Projection tests compare the SVG annotation to an independent Three.js `OrthographicCamera` projection for four presets, five viewport sizes, three foundation or roof states and three zoom levels. Four world points per combination give 720 projected points. The fixture `east = −24 in, north = +12 in` maps to `x = −2 ft, z = −1 ft` at 1×. The browser separately verifies the 50×/1× horizontal ratio, the 100×/25× vertical ratio and calendar-coordinate alignment. The tower projection does not use a lever arm. A separate real-scale guide tests the angular conversion against the historical survey height.
 
 ## Entry point and study coverage
 
@@ -54,7 +54,7 @@ The earlier checks include [Report 140’s relative settlement figure](https://m
 
 ## Performance and screenshots
 
-[All five samples](performance.json) used the production Vite preview on loopback, one headless Chromium process, a fresh browser context per navigation, a 1440 × 920 CSS viewport, DPR 1 and SwiftShader software rendering. These are local lab timings. They exclude a public network and hardware acceleration.
+[The first five samples](performance.json) used the production Vite preview on loopback, one headless Chromium process, a fresh browser context per navigation, a 1440 × 920 CSS viewport, DPR 1 and SwiftShader software rendering. These are local lab timings. They exclude a public network and hardware acceleration.
 
 | Indicator | Median | Range |
 | --- | ---: | ---: |
@@ -76,6 +76,8 @@ The first of five model loads took 3,298 ms. To check that outlier, a [separate 
 | Transferred bytes | 375,951 | 386,140 |
 
 The proposed build added 10,189 transferred bytes on the default route, about 2.7%. Run `npm run inspect:build -- --baseline /absolute/path/to/previous/dist` with a trusted earlier build to reproduce the paired experiment. Results go to `.review/comparison-performance.json`.
+
+Both performance records above used `39cb8caea1ecad73fc325f1614e73cca43856ce4`. After small wording changes in the angle and study panels, a [five-sample repeat](final-performance.json) measured a median first paint of 64 ms (44–104 ms), first reading at 212 ms (169–264 ms) and two frames after WebGL at 627 ms (471–917 ms). Every navigation used 9 requests and transferred 386,143 bytes.
 
 The measurements count the navigation and resource timing entries. The DOM and two-frame checks describe when the relevant UI was available. They are not field performance metrics. The CSV, original documents and external references load only on explicit request. The study inspector and workbook reader are separate lazy chunks. Three.js is a separate chunk. The reference model redraws when the camera, layout or reference state changes. Date playback updates annotations and charts without a continuous WebGL loop.
 

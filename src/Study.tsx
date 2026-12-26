@@ -259,8 +259,8 @@ function Checks({
           discrepancy.
         </>
       )}{' '}
-      {result ? 'Calculated locally.' : 'Study workbook review.'} This is a comparison tolerance, not
-      instrument accuracy.
+      {result ? 'Calculated locally.' : 'Study workbook review.'} This tolerance compares sources. It
+      cannot establish instrument accuracy.
       {next !== undefined && (
         <>
           {' '}
