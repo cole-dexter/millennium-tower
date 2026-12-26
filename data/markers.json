@@ -1,0 +1,16 @@
+{
+  "source": "Report 143, Figure 04, p. 9. Approximate dot centers read from the plan at 1353 × 1750 pixels (Poppler -scale-to 1750). Only locations are used. Rectangular crop, origin top left, x east, y south. The contour date conflicts on pages 1 and 3. These positions are schematic, not survey coordinates.",
+  "bounds": [265,213,989,1449],
+  "centers": {
+    "SM-09":[466,1281], "SM-10":[681,1278], "SM-11":[825,1280],
+    "SM-14":[444,1095], "SM-17":[985,1066], "SM-18":[284,937],
+    "SM-19":[459,932], "SM-20":[697,935], "SM-21":[840,931],
+    "SM-22":[435,733], "SM-23":[596,787], "SM-24":[729,825],
+    "SM-25":[867,821], "SM-26":[945,824], "SM-27":[418,625],
+    "SM-28":[711,630], "SM-29":[415,469], "SM-30":[616,488],
+    "SM-31":[794,488], "SM-32":[928,502], "SM-33":[414,337],
+    "SM-34":[593,334], "SM-87":[474,899], "LE-01":[290,233],
+    "LE-04":[491,241], "LE-17":[284,1283], "LE-18":[283,1048],
+    "LE-19":[286,835], "LE-21":[279,591], "LE-23":[627,276], "LE-24":[917,261]
+  }
+}
