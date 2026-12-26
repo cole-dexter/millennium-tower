@@ -6,9 +6,9 @@
 
 Open **Compare study** in the explorer, **Study** in the archive, or **Satellite InSAR · Stewart study** under Method. Purple diamonds show the original study. Teal dots provide a separately switchable view of the Slate series during the study period. Satellite has no equivalent series in the released Slate dataset. The optional teal points in that view are explicitly planar context.
 
-The public build has five factual checkpoints from the project's independent workbook review. These comprise one dated satellite pair, two dated average settlements and the last complete exterior and planar roof pairs. The review supplied no exact days for those two final roof pairs. They appear in the study plan only. They never receive a date from a different instrument.
+The public build has five dated checkpoints from the project's independent workbook review. The last complete exterior survey and planar roof pairs both fall on **July 9, 2020**. Each can be viewed on the tower alongside its own same-day Slate observation. The other checkpoints are the March 1, 2017 satellite pair and the May 11, 2009 and July 9, 2020 average settlements.
 
-**The full study is an optional local import.** The publisher's article landing page and ZIP returned HTTP 403 challenges in this build environment on December 26, 2026. No access controls were bypassed. The file digests, column assignments, counts, endpoints and aggregate comparison below came from the independent project review. The original binary was unavailable for a second end-to-end run here. CI exercises the whole file-picker path with an isolated synthetic Office XML fixture. No fixture measurements enter the distributed app. The production build rejects that fixture.
+**The full study is an optional local import.** An independent project review verified the SHA-256 digests of the original publisher ZIP and XLSX. Reading the workbook with openpyxl confirmed the last complete pairs using each method's own date column in `Fig12,13` (A for exterior, E for planar, I for satellite). The [verification record](VERIFICATION.md#entry-point-and-study-coverage) distinguishes the real-file parser and overlap tests in Vitest from the synthetic browser tests. The original files have not been tested end to end in a browser.
 
 ## Paper and rights
 
@@ -24,8 +24,8 @@ Neither the [ASCE supplement](https://ascelibrary.org/doi/suppl/10.1061/JGGEFK.G
 | --- | --- | --- |
 | `Fig10` A, B–BJ | Observation dates and individual settlement records | 187 dated rows from Sep 20, 2006 through Jul 9, 2020. Missing cells stay empty. A recognizable SM or LE heading is retained along with the source column. |
 | `Fig10` A, BK | Planar average, positive down | 165 values from May 11, 2009 (194.158 mm) through Jul 9, 2020 (400.604 mm). Earlier dates have no planar average. |
-| `Fig12,13` A–C | Exterior survey, project east then north | 171 dates and 169 paired dates. Last complete pair −414.417, +170.408 mm. |
-| `Fig12,13` E–G | Roof estimate from changes in mat slope | 166 dates and 165 paired dates. Last complete pair −409.643, +178.669 mm. |
+| `Fig12,13` A–C | Exterior survey, project east then north | 171 dates and 169 paired dates. Last complete pair on Jul 9, 2020 (−414.417, +170.408 mm). |
+| `Fig12,13` E–G | Roof estimate from changes in mat slope | 166 dates and 165 paired dates. Last complete pair on Jul 9, 2020 (−409.643, +178.669 mm). |
 | `Fig12,13` I–K | Processed satellite horizontal offsets | 254 pairs from May 10, 2009 to Mar 1, 2017. Last pair −315.179, +154.883 mm. |
 
 These digits identify workbook values for reproducibility. They do not specify survey accuracy. Calendar days use UTC date arithmetic and Excel's date system. Each roof method has its own date column. Only two components on the same row form a vector. Negative east means project west. Negative north means project south. One inch equals 25.4 mm. The independent study table retains signed millimetres while the display follows the inches or centimetres setting.

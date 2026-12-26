@@ -11,7 +11,7 @@
   "axes": "project east, project north, down",
   "surveyHeightM": 185.0,
   "streetHeightM": 180.4,
-  "evidence": "Factual checkpoints and overlap counts from the project's independent review of the ASCE workbook. No workbook, article, figures or continuous study dataset distributed. Null dates mean only the endpoint is documented here.",
+  "evidence": "The project independently checked both publisher files against the recorded hashes and verified the five dated checkpoints and overlap counts. An openpyxl read confirmed the last complete pairs in Fig12,13 using each method's own date column. No workbook, article, figures or continuous study dataset distributed.",
   "review": {
     "report": 143,
     "sha256": "02e96b31e6ddde262285f205c852cfb37a12fba4bd4ff8d5a5a0c97a22bd7b32",
@@ -35,14 +35,14 @@
       "columns": "A:C",
       "rows": 171,
       "complete": 169,
-      "checkpoints": [[null, -414.417, 170.408]]
+      "checkpoints": [["2020-07-09", -414.417, 170.408]]
     },
     "planar": {
       "sheet": "Fig12,13",
       "columns": "E:G",
       "rows": 166,
       "complete": 165,
-      "checkpoints": [[null, -409.643, 178.669]]
+      "checkpoints": [["2020-07-09", -409.643, 178.669]]
     },
     "settlement": {
       "sheet": "Fig10",

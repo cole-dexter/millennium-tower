@@ -156,15 +156,13 @@ export function studyLayers(roof: StudyRows, mat: StudyRows, date1904 = false) {
     const complete = points.filter((p) => p.a !== null && (!isRoof(id) || p.b !== null))
     requireValue(complete.length === spec.complete, 'Unexpected pair count in ' + id)
     for (const expected of checkpoints.find((l) => l.id === id)!.points) {
-      const actual =
-        expected.day === null || id === 'satellite'
-          ? complete.at(-1)
-          : complete.find((p) => p.day === expected.day)
+      // Each roof checkpoint identifies its own method's final complete pair.
+      const actual = isRoof(id) ? complete.at(-1) : complete.find((p) => p.day === expected.day)
       const matches = (x: number | null, y: number | null) =>
         x === null || y === null ? x === y : Math.abs(x - y) < 0.001
       requireValue(
         actual &&
-          (expected.day === null || actual.day === expected.day) &&
+          actual.day === expected.day &&
           matches(actual.a, expected.a) &&
           matches(actual.b, expected.b),
         'Unexpected study checkpoint',

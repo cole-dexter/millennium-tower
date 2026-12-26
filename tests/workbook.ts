@@ -16,7 +16,7 @@ export function sheets(date1904 = false) {
       K: i === 253 ? 154.883 : 20,
     }
     if (i < 171) {
-      row.A = i === 170 ? date('2020-07-07') : date('2016-12-15') + i
+      row.A = i === 170 ? date('2020-07-09') : date('2016-12-15') + i
       if (i !== 1) row.B = i === 170 ? -414.417 : 1
       if (i !== 3) row.C = i === 170 ? 170.408 : 0
     }

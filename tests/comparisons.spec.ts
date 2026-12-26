@@ -147,12 +147,15 @@ test('study checks, native units, dates and mismatch review never overwrite a Sl
   await button(page, 'Exterior survey').click()
   await expect(modal).toContainText('340 of 340')
   await expect(modal).toContainText('0.139°')
-  await expect(modal).toContainText('day unavailable')
-  await expect(button(page, 'View on tower')).toHaveCount(0)
+  await expect(onDay(page, 'Jul 9, 2020')).toBeVisible()
+  await expect(modal.getByRole('table')).toContainText('−414.417')
+  await expect(modal.getByRole('table')).toContainText('+170.408')
   await button(page, 'Planar roof').click()
   for (const text of ['251 of 328', '77 differ', '0.863 in', '0.11 in', 'Neither source explains'])
     await expect(modal).toContainText(text)
-  await expect(button(page, 'View on tower')).toHaveCount(0)
+  await expect(onDay(page, 'Jul 9, 2020')).toBeVisible()
+  await expect(modal.getByRole('table')).toContainText('−409.643')
+  await expect(modal.getByRole('table')).toContainText('+178.669')
   await modal.locator('.study-tabs button').last().click()
   await expect(modal).toContainText('165 of 165')
   await expect(modal).toContainText('Jul 9, 2020')
@@ -169,6 +172,43 @@ test('study checks, native units, dates and mismatch review never overwrite a Sl
   await expect(page.getByTestId('offset-vector')).toHaveCount(1)
   await button(page, 'Roof deflection').click()
   await expect(page.locator('.study-bar')).toHaveCount(0)
+})
+test('July 9 roof checkpoints match the chart, tower and dated share link for each method', async ({
+  page,
+}) => {
+  for (const [id, label, west, north] of [
+    ['prism', 'Exterior survey', '16.3', '6.7'],
+    ['planar', 'Planar roof', '16.1', '7.0'],
+  ]) {
+    await open(page)
+    await studyButton(page).click()
+    await button(page, label).click()
+    const reading = west + ' in west · ' + north + ' in north'
+    await expect(page.locator('.study-plot')).toHaveAttribute('aria-label', /Jul 9, 2020/)
+    await expect(page.getByTestId('context-match')).toBeVisible()
+    await expect(page.locator('.study-caption')).toContainText('Slate on this date ≈ ' + reading)
+    await button(page, 'View on tower').click()
+    await expect(cal(page)).toHaveValue('2020-07-09')
+    await expect(page.locator('.study-bar')).toContainText(reading)
+    await expect(page.getByTestId('study-points').locator('path')).toHaveCount(2)
+    const transform = await page.getByTestId('study-points').locator('g').getAttribute('transform')
+    const cursor = await page.getByTestId('date-cursor').getAttribute('x1')
+    expect(Number(transform!.match(/translate\(([^,]+)/)?.[1])).toBeCloseTo(Number(cursor), 6)
+    const plot = (await page.getByTestId('plot').boundingBox())!
+    await page.mouse.move(plot.x + Number(cursor), plot.y + 32)
+    await expect(page.locator('.study-tip')).toContainText('Stewart · ' + reading)
+    await button(page, 'Share this view').click()
+    const link = await page.getByLabel('Link to selected date').inputValue()
+    expect(new URL(link).search).toBe('?series=roof.' + id + '.history&date=2020-07-09&study=' + id)
+    await open(page, link)
+    await expect(cal(page)).toHaveValue('2020-07-09')
+    await expect(page.locator('.study-bar')).toContainText(label)
+    await expect(page.locator('.study-bar')).toContainText(reading)
+    await expect(page.getByTestId('study-vector')).toHaveCount(1)
+    await expect(page.getByTestId('offset-vector')).toHaveCount(1)
+    await page.getByRole('slider', { name: 'Survey timeline' }).press('ArrowLeft')
+    await expect(page.getByTestId('study-vector')).toHaveCount(0)
+  }
 })
 test('satellite layer draws a signed project pair only on its dated stop, including keyboard and sharing', async ({
   page,

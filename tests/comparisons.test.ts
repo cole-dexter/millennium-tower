@@ -182,7 +182,7 @@ describe('Stewart checkpoints stay independent of the Slate archive', () => {
   const sat = checkpoints.find((l) => l.id === 'satellite')!
   const day = dayNumber('2017-03-01')
   const sample = studyReading(sat, day)!
-  it('exposes only the supplied dated checkpoints and keeps undated pairs out of the tower', () => {
+  it('exposes the verified roof pairs only on their own survey dates', () => {
     expect(sat.official).toBeNull()
     expect(sample.a).toBeCloseTo(-315.179 / 25.4, 8)
     expect(sample.b).toBeCloseTo(154.883 / 25.4, 8)
@@ -190,10 +190,16 @@ describe('Stewart checkpoints stay independent of the Slate archive', () => {
     expect(studyText(sample, true, 'cm')).toBe('31.5 cm west · 15.5 cm north')
     expect(studyReading(sat, day - 1)).toBeUndefined()
     expect(read(planar, day).kind).toBe('unavailable')
-    for (const id of ['prism', 'planar']) {
+    const lastRoofDay = dayNumber('2020-07-09')
+    for (const [id, east, north] of [
+      ['prism', -414.417, 170.408],
+      ['planar', -409.643, 178.669],
+    ] as const) {
       const source = checkpoints.find((l) => l.id === id)!
-      expect(source.points[0].day).toBeNull()
-      expect(studyReading(source, dayNumber('2020-07-09'))).toBeUndefined()
+      expect(source.points).toEqual([{ day: lastRoofDay, a: east, b: north }])
+      expect(studyReading(source, lastRoofDay)).toMatchObject({ a: east / 25.4, b: north / 25.4 })
+      expect(studyReading(source, lastRoofDay - 1)).toBeUndefined()
+      expect(overlap(source, archive)).toMatchObject({ compared: 2, within: 2 })
     }
   })
   it('never fills study gaps or emits a vector from one horizontal component', () => {

@@ -20,6 +20,8 @@ describe('study schema and file gate', () => {
     expect(studyReading(core, dayNumber('2006-09-20'))?.a).toBe(0)
     expect(isoDay(satellite.points[0].day!)).toBe('2009-05-10')
     expect(isoDay(satellite.points.at(-1)!.day!)).toBe('2017-03-01')
+    expect(isoDay(prism.points.at(-1)!.day!)).toBe('2020-07-09')
+    expect(isoDay(planar.points.at(-1)!.day!)).toBe('2020-07-09')
     expect(prism.points[1].a).toBeNull()
     expect(prism.points[1].b).toBe(0)
     expect(planar.points[3].b).toBeNull()
@@ -40,6 +42,15 @@ describe('study schema and file gate', () => {
   })
   it('rejects changed endpoints, counts and incomplete pairs without inserting zeros', () => {
     const { roof, mat } = sheets()
+    for (const [row, col] of [
+      [180, 'A'],
+      [175, 'E'],
+    ] as const) {
+      const original = roof[row][col]
+      roof[row][col] = '2020-07-07'
+      expect(() => studyLayers(roof, mat)).toThrow(/checkpoint/)
+      roof[row][col] = original
+    }
     mat[32].BK = 194
     expect(() => studyLayers(roof, mat)).toThrow(/checkpoint/)
     mat[32].BK = 194.158
