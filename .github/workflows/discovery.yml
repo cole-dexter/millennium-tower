@@ -1,0 +1,36 @@
+name: Check DBI monitoring reports
+
+on:
+  schedule:
+    - cron: '19 16 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dbi-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.repository == 'cole-dexter/millennium-tower'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public listing and selected PDF hashes
+        shell: bash
+        run: |
+          code=0
+          python3 scripts/discover.py || code=$?
+          case "$code" in
+            0) result="No change detected in checked files." ;;
+            2) result="New or revised source. Manual review required." ;;
+            *) result="Source unavailable or listing changed unexpectedly. Review access and format." ;;
+          esac
+          echo "### $result" >> "$GITHUB_STEP_SUMMARY"
+          echo "The published archive is unchanged. See docs/UPDATING.md for review instructions." >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
